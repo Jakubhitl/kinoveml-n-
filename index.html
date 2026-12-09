@@ -1506,10 +1506,11 @@
         <span class="section-kicker">Členství zdarma</span>
         <h2>KinoID Registrace</h2>
         <p>Získej své bezplatné KinoID a staň se součástí naší filmové komunity ve mlýně. Jako registrovaný člen získáš okamžitou slevu 10 % na svou první vstupenku nebo pronájem sálu, ke které v budoucnu plánuji přidat i další skvělé výhody a bonusy. Budeš vědět o všech chystaných premiérách z naší vlastní produkce KVM Originals jako první a získáš přístup ke speciálním akcím, které pořádám pouze pro členy. Registrace ti zabere sotva minutu a neuteče ti díky ní žádný jedinečný filmový večer.</p>
-        <form action="https://formsubmit.co/kinovemlyne@seznam.cz" method="POST" onsubmit="return syncName(this)">
+        <form action="https://formsubmit.co/kinovemlyne@seznam.cz" method="POST" onsubmit="return submitKinoID(event, this)">
           <input type="text" name="Jméno" placeholder="Jméno" required>
           <input type="text" name="Příjmení" placeholder="Příjmení" required>
           <input type="email" name="Email" placeholder="E-mail" required>
+          <input type="hidden" name="_next" value="https://jakubhitl.github.io/kinoveml-n-/diky.html">
           <button type="submit">Vytvořit KinoID</button>
           <input type="hidden" name="_captcha" value="false">
         </form>
@@ -1761,6 +1762,55 @@
       }
     }
     function syncName(form) { localStorage.setItem('kinoUser', form.querySelector('input').value); return true; }
+
+    function submitKinoID(event, form) {
+      event.preventDefault();
+      syncName(form);
+
+      const btn = form.querySelector('button[type="submit"]');
+      const originalText = btn.innerText;
+      btn.disabled = true;
+      btn.innerText = "Odesílám...";
+
+      const jmeno = form.querySelector('input[name="Jméno"]').value.trim();
+      const prijmeni = form.querySelector('input[name="Příjmení"]').value.trim();
+      const email = form.querySelector('input[name="Email"]').value.trim();
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+      fetch("https://formsubmit.co/ajax/kinovemlyne@seznam.cz", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          "Jméno": jmeno,
+          "Příjmení": prijmeni,
+          "Email": email,
+          "_subject": "Nová registrace KinoID",
+          "_captcha": "false"
+        }),
+        signal: controller.signal
+      })
+      .then(() => {
+        clearTimeout(timeoutId);
+        window.location.href = "https://jakubhitl.github.io/kinoveml-n-/diky.html";
+      })
+      .catch(err => {
+        clearTimeout(timeoutId);
+        if (err.name === "AbortError") {
+          window.location.href = "https://jakubhitl.github.io/kinoveml-n-/diky.html";
+        } else {
+          btn.disabled = false;
+          btn.innerText = originalText;
+          alert("Nepodařilo se odeslat registraci. Zkontrolujte připojení a zkuste to znovu.");
+        }
+      });
+
+      return false;
+    }
 
     window.onload = () => {
       updateUI();
