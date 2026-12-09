@@ -1246,7 +1246,7 @@
         </div>
       </div>
 
-      <form action="https://formsubmit.co/kinovemlyne@seznam.cz" method="POST" onsubmit="return submitReservation(event, this)">
+      <form action="https://formsubmit.co/kinovemlyne@seznam.cz" method="POST" target="hidden_iframe" onsubmit="return submitReservation(this)">
         <input type="hidden" name="Vybrané sedadlo" id="selected-seat-input">
         <input type="hidden" name="_subject" value="Nová rezervace místa – Kino ve mlýně">
         <input type="hidden" name="_captcha" value="false">
@@ -1508,7 +1508,7 @@
         <span class="section-kicker">Členství zdarma</span>
         <h2>KinoID Registrace</h2>
         <p>Získej své bezplatné KinoID a staň se součástí naší filmové komunity ve mlýně. Jako registrovaný člen získáš okamžitou slevu 10 % na svou první vstupenku nebo pronájem sálu, ke které v budoucnu plánuji přidat i další skvělé výhody a bonusy. Budeš vědět o všech chystaných premiérách z naší vlastní produkce KVM Originals jako první a získáš přístup ke speciálním akcím, které pořádám pouze pro členy. Registrace ti zabere sotva minutu a neuteče ti díky ní žádný jedinečný filmový večer.</p>
-        <form action="https://formsubmit.co/kinovemlyne@seznam.cz" method="POST" onsubmit="return submitKinoID(event, this)">
+        <form action="https://formsubmit.co/kinovemlyne@seznam.cz" method="POST" target="hidden_iframe" onsubmit="return submitKinoID(this)">
           <input type="text" name="Jméno" placeholder="Jméno" required>
           <input type="text" name="Příjmení" placeholder="Příjmení" required>
           <input type="email" name="Email" placeholder="E-mail" required>
@@ -1586,6 +1586,9 @@
       <button onclick="jarvinReply()">➤</button>
     </div>
   </div>
+
+  <!-- SKRYTÝ RÁMEČEK PRO OKAMŽITÉ ODESLÁNÍ FORMULÁŘŮ -->
+  <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
 
   <!-- KNIHOVNY -->
   <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
@@ -1777,81 +1780,44 @@
       return nextInput ? nextInput.value : 'https://jakubhitl.github.io/kinoveml-n-/diky.html';
     }
 
-    function sendFormAjax(form, defaultSubject, lockFlagGetter, lockFlagSetter) {
-      if (lockFlagGetter()) return false;
-      lockFlagSetter(true);
+    function submitReservation(form) {
+      if (!validateReservation()) return false;
+      if (reservationSubmitting) return false;
+      reservationSubmitting = true;
 
       const btn = form.querySelector('button[type="submit"]');
-      const originalBtnText = btn ? btn.innerText : '';
       if (btn) {
         btn.innerText = "Odesílám...";
-        btn.disabled = true;
         btn.style.pointerEvents = "none";
         btn.style.opacity = "0.75";
       }
 
-      const formData = new FormData(form);
-      const payload = {};
-      formData.forEach((value, key) => {
-        if (key !== '_next') {
-          payload[key] = value;
-        }
-      });
-      if (!payload._subject) payload._subject = defaultSubject;
-      payload._captcha = "false";
+      const redirectUrl = getThankYouUrl(form);
+      setTimeout(() => {
+        window.location.href = redirectUrl;
+      }, 1500);
+
+      return true;
+    }
+
+    function submitKinoID(form) {
+      if (kinoidSubmitting) return false;
+      kinoidSubmitting = true;
+      syncName(form);
+
+      const btn = form.querySelector('button[type="submit"]');
+      if (btn) {
+        btn.innerText = "Odesílám...";
+        btn.style.pointerEvents = "none";
+        btn.style.opacity = "0.75";
+      }
 
       const redirectUrl = getThankYouUrl(form);
+      setTimeout(() => {
+        window.location.href = redirectUrl;
+      }, 1500);
 
-      fetch("https://formsubmit.co/ajax/kinovemlyne@seznam.cz", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(payload)
-      })
-      .then(async res => {
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && (data.success === "true" || data.success === true)) {
-          window.location.href = redirectUrl;
-        } else {
-          throw new Error(data.message || "Odeslání se nezdařilo. Zkontrolujte aktivaci e-mailu FormSubmit.");
-        }
-      })
-      .catch(err => {
-        lockFlagSetter(false);
-        if (btn) {
-          btn.innerText = originalBtnText;
-          btn.disabled = false;
-          btn.style.pointerEvents = "auto";
-          btn.style.opacity = "1";
-        }
-        alert(err.message || "Chyba při odesílání formuláře. Zkuste to prosím znovu.");
-      });
-
-      return false;
-    }
-
-    function submitReservation(event, form) {
-      if (event) event.preventDefault();
-      if (!validateReservation()) return false;
-      return sendFormAjax(
-        form,
-        "Nová rezervace místa – Kino ve mlýně",
-        () => reservationSubmitting,
-        (val) => { reservationSubmitting = val; }
-      );
-    }
-
-    function submitKinoID(event, form) {
-      if (event) event.preventDefault();
-      syncName(form);
-      return sendFormAjax(
-        form,
-        "Nová registrace KinoID",
-        () => kinoidSubmitting,
-        (val) => { kinoidSubmitting = val; }
-      );
+      return true;
     }
 
     window.onload = () => {
