@@ -1416,7 +1416,7 @@
             <button class="vt-mini-btn" id="vt-sound-btn" onclick="trigger3DSoundTest()" title="Vyzkoušet prostorový zvuk a subwoofer">🔊 Test zvuku</button>
             <button class="vt-mini-btn" id="vt-orbit-btn" onclick="toggleAutoOrbit()" title="Automatické otáčení kamery">🔄 Auto-otáčení</button>
             <button class="vt-mini-btn" id="vt-slide-btn" onclick="cycleScreenSlide()" title="Přepnout animaci na plátně">🎞️ Přepnout plátno</button>
-            <button class="vt-mini-btn" onclick="cycleVtBackground()" title="Změnit barevné pozadí">🎨 Barva pozadí</button>
+            <button class="vt-mini-btn" id="vt-slide-btn-bg" onclick="cycleVtBackground()" title="Změnit barevné pozadí">🎨 Barva pozadí</button>
             <button class="vt-mini-btn" onclick="toggleVtFullscreen()" title="Celá obrazovka">⛶ Celá obrazovka</button>
           </div>
         </div>
@@ -1506,7 +1506,7 @@
         <span class="section-kicker">Členství zdarma</span>
         <h2>KinoID Registrace</h2>
         <p>Získej své bezplatné KinoID a staň se součástí naší filmové komunity ve mlýně. Jako registrovaný člen získáš okamžitou slevu 10 % na svou první vstupenku nebo pronájem sálu, ke které v budoucnu plánuji přidat i další skvělé výhody a bonusy. Budeš vědět o všech chystaných premiérách z naší vlastní produkce KVM Originals jako první a získáš přístup ke speciálním akcím, které pořádám pouze pro členy. Registrace ti zabere sotva minutu a neuteče ti díky ní žádný jedinečný filmový večer.</p>
-        <form action="https://formsubmit.co/kinovemlyne@seznam.cz" method="POST" target="kinoid-hidden-frame" onsubmit="return submitKinoID(this)">
+        <form action="https://formsubmit.co/kinovemlyne@seznam.cz" method="POST" onsubmit="return submitKinoID(this)">
           <input type="text" name="Jméno" placeholder="Jméno" required>
           <input type="text" name="Příjmení" placeholder="Příjmení" required>
           <input type="email" name="Email" placeholder="E-mail" required>
@@ -1515,7 +1515,6 @@
           <button type="submit">Vytvořit KinoID</button>
           <input type="hidden" name="_captcha" value="false">
         </form>
-        <iframe name="kinoid-hidden-frame" id="kinoid-hidden-frame" style="display:none;" onload="onKinoIDFrameLoad()"></iframe>
       </div>
     </div>
   </section>
@@ -1779,18 +1778,7 @@
         btn.style.opacity = "0.75";
       }
 
-      setTimeout(() => {
-        if (kinoidSubmitting) {
-          window.location.href = "https://jakubhitl.github.io/kinoveml-n-/diky.html";
-        }
-      }, 3000);
-
       return true;
-    }
-
-    function onKinoIDFrameLoad() {
-      if (!kinoidSubmitting) return;
-      window.location.href = "https://jakubhitl.github.io/kinoveml-n-/diky.html";
     }
 
     window.onload = () => {
