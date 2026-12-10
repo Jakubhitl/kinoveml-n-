@@ -5,14 +5,14 @@
   <meta name="google-site-verification" content="oRwdVFgd0x_dI-rTIbsnG1TN0KkX5m2UyOzJxkYy-aA" />
   
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#050507">
+  <meta name="theme-color" content="#06070c">
   <meta name="description" content="Kino ve mlýně – exkluzivní soukromé kino v historických prostorech Steinmetzova mlýna ve Vémyslicích.">
   
-  <meta property="og:title" content="Kino ve mlýně | Kino OS 27">
-  <meta property="og:description" content="Soukromé komorní kino ve Vémyslicích. Zažijte filmovou atmosféru v historickém mlýně.">
+  <meta property="og:title" content="Kino ve mlýně | Vánoční edice – Kino OS 27">
+  <meta property="og:description" content="Soukromé komorní kino ve Vémyslicích. Zažijte kouzelnou vánoční filmovou atmosféru v historickém mlýně.">
   <meta property="og:type" content="website">
 
-  <title>Kino ve mlýně | Oficiální stránky – Kino OS 27</title>
+  <title>Kino ve mlýně | Vánoční edice – Kino OS 27</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,20 +22,26 @@
 
   <style>
     /* =========================================================================
-       KINO OS 27 — DESIGN SYSTEM & PROMĚNNÉ
+       KINO OS 27 — VÁNOČNÍ DESIGN SYSTEM & PROMĚNNÉ
        ========================================================================= */
     :root {
-      --bg-void: #050507;
-      --bg-surface: #0b0b0f;
-      --bg-card: rgba(16, 16, 22, 0.72);
-      --gold-light: #f5df96;
+      --bg-void: #05060b;
+      --bg-surface: #0a0c14;
+      --bg-card: rgba(16, 18, 28, 0.76);
+      --gold-light: #faecc0;
       --gold: #d4af37;
       --gold-dark: #9c7c1c;
-      --gold-glow: rgba(212, 175, 55, 0.28);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-gold: rgba(212, 175, 55, 0.28);
-      --text-main: #f4f4f6;
-      --text-muted: #a1a1aa;
+      --gold-glow: rgba(212, 175, 55, 0.34);
+      --xmas-red: #9e1b32;
+      --xmas-red-bright: #e0314b;
+      --xmas-red-glow: rgba(224, 49, 75, 0.25);
+      --xmas-pine: #133b2b;
+      --xmas-emerald: #1f6b4c;
+      --frost-white: rgba(235, 244, 255, 0.85);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(212, 175, 55, 0.36);
+      --text-main: #f6f6f9;
+      --text-muted: #a6aab8;
       --font-display: 'Cinzel', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -50,6 +56,16 @@
       line-height: 1.6;
     }
 
+    /* JEMNÝ VÁNOČNÍ SNÍH NA POZADÍ (CANVAS) */
+    #snowfall-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9985;
+    }
+
     /* JEMNÝ FILMOVÝ ŠUM (CINEMA GRAIN OVERLAY) */
     body::after {
       content: "";
@@ -61,7 +77,7 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* AMBIENTNÍ SVĚTELNÁ AURA */
+    /* VÁNOČNÍ SVĚTELNÁ AURA (ZLATÁ, RUBÍNOVÁ A JEDLOVÁ) */
     body::before {
       content: '';
       position: fixed;
@@ -70,8 +86,9 @@
       width: 180%;
       height: 180%;
       background:
-        radial-gradient(circle at 30% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 45%),
-        radial-gradient(circle at 75% 75%, rgba(120, 85, 20, 0.04) 0%, transparent 50%);
+        radial-gradient(circle at 25% 18%, rgba(212, 175, 55, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 78% 25%, rgba(158, 27, 50, 0.07) 0%, transparent 44%),
+        radial-gradient(circle at 50% 80%, rgba(31, 107, 76, 0.07) 0%, transparent 48%);
       animation: ambientPulse 18s infinite alternate ease-in-out;
       z-index: -1;
       pointer-events: none;
@@ -81,19 +98,19 @@
       100% { transform: scale(1.12) rotate(3deg); }
     }
 
-    /* SCROLLBAR & OS 27 PROGRESS LIŠTA */
+    /* SCROLLBAR & OS 27 VÁNOČNÍ PROGRESS LIŠTA */
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: var(--bg-void); }
-    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--gold-light), var(--gold-dark)); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--gold-light), var(--xmas-red), var(--gold-dark)); border-radius: 10px; }
 
     #scroll-progress {
       position: fixed;
       top: 0;
       left: 0;
-      height: 2px;
+      height: 3px;
       width: 0%;
-      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold));
-      box-shadow: 0 0 12px var(--gold);
+      background: linear-gradient(90deg, var(--xmas-red-bright), var(--gold-light), var(--xmas-emerald), var(--gold));
+      box-shadow: 0 0 14px var(--gold);
       z-index: 1005;
       transition: width 0.08s linear;
     }
@@ -105,39 +122,95 @@
         width: 7px; height: 7px; background: var(--gold-light);
         position: fixed; top: 0; left: 0; border-radius: 50%;
         pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
-        box-shadow: 0 0 12px var(--gold);
+        box-shadow: 0 0 14px var(--gold), 0 0 22px rgba(224, 49, 75, 0.6);
       }
       .cursor-outline {
-        width: 38px; height: 38px; border: 1px solid rgba(212, 175, 55, 0.55);
+        width: 38px; height: 38px; border: 1px solid rgba(250, 236, 192, 0.6);
         position: fixed; top: 0; left: 0; border-radius: 50%;
         pointer-events: none; z-index: 9998; transform: translate(-50%, -50%);
         transition: width 0.22s ease, height 0.22s ease, background 0.22s ease, border-color 0.22s ease;
       }
       .cursor-hover .cursor-outline {
         width: 56px; height: 56px;
-        background: rgba(212, 175, 55, 0.08);
+        background: rgba(212, 175, 55, 0.1);
         border-color: var(--gold-light);
       }
     }
 
     /* =========================================================================
-       NAVIGACE (PLOVOUCÍ SKLENĚNÝ PANEL)
+       NAVIGACE & VÁNOČNÍ SVĚTELNÝ ŘETĚZ
        ========================================================================= */
     nav {
       position: fixed; top: 0; left: 0; width: 100%;
       padding: 18px 5%;
       display: flex; justify-content: space-between; align-items: center; gap: 16px;
-      background: rgba(5, 5, 7, 0.55);
+      background: rgba(6, 8, 14, 0.64);
       backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
       z-index: 1000;
       transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
     }
     nav.scrolled {
       padding: 12px 5%;
-      background: rgba(7, 7, 10, 0.92);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.85);
+      background: rgba(7, 9, 16, 0.94);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.88), 0 2px 24px rgba(158, 27, 50, 0.18);
       border-bottom: 1px solid var(--border-gold);
+    }
+
+    /* Vánoční světelný řetěz pod navigací */
+    .xmas-garland-bar {
+      position: fixed;
+      top: 66px;
+      left: 0;
+      width: 100%;
+      height: 18px;
+      pointer-events: none;
+      z-index: 999;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 1%;
+      transition: top 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+    nav.scrolled + .xmas-garland-bar {
+      top: 54px;
+    }
+    .xmas-bulb {
+      width: 7px;
+      height: 10px;
+      border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+      position: relative;
+      animation: twinkleBulb 2.4s infinite ease-in-out alternate;
+    }
+    .xmas-bulb::before {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: 2px;
+      width: 3px;
+      height: 3px;
+      background: #2c3531;
+      border-radius: 1px;
+    }
+    .xmas-bulb.gold {
+      background: #ffe999;
+      box-shadow: 0 0 10px #ffd54f, 0 0 18px rgba(212, 175, 55, 0.85);
+      animation-delay: 0s;
+    }
+    .xmas-bulb.red {
+      background: #ff5c77;
+      box-shadow: 0 0 10px #e0314b, 0 0 18px rgba(224, 49, 75, 0.85);
+      animation-delay: 0.8s;
+    }
+    .xmas-bulb.emerald {
+      background: #52ffb8;
+      box-shadow: 0 0 10px #1f9d6b, 0 0 18px rgba(31, 157, 107, 0.8);
+      animation-delay: 1.6s;
+    }
+    @keyframes twinkleBulb {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.12); }
     }
 
     .nav-left { display: flex; align-items: center; gap: 14px; }
@@ -147,11 +220,16 @@
       font-family: var(--font-display); font-weight: 700; font-size: 1rem;
       letter-spacing: 1.5px;
     }
+    .nav-brand::before {
+      content: "🎄";
+      font-size: 1.05rem;
+      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.6));
+    }
     .os-pill {
       font-family: var(--font-sans);
       font-size: 0.65rem; font-weight: 800; letter-spacing: 1px;
       padding: 3px 8px; border-radius: 6px;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.06));
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(158, 27, 50, 0.16));
       border: 1px solid rgba(212, 175, 55, 0.45);
       color: var(--gold-light);
     }
@@ -165,7 +243,8 @@
     }
     nav ul a::after {
       content: ""; position: absolute; bottom: 0; left: 50%; width: 0; height: 2px;
-      background: var(--gold); transition: all 0.25s ease; transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--xmas-red-bright), var(--gold-light));
+      transition: all 0.25s ease; transform: translateX(-50%);
       border-radius: 2px;
     }
     nav ul a:hover { color: #fff; }
@@ -186,11 +265,11 @@
       gap: 6px;
       white-space: nowrap;
       text-decoration: none;
-      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.25);
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.3), 0 0 12px rgba(224, 49, 75, 0.2);
     }
     #nav-auth-btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.45);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
     }
 
     /* MOBILNÍ MENU */
@@ -205,7 +284,7 @@
       .nav-brand { display: none; }
       .nav-center ul {
         position: fixed; right: -100%; top: 0; height: 100vh; width: 100%;
-        background: rgba(5, 5, 8, 0.98);
+        background: rgba(6, 8, 14, 0.98);
         backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
         flex-direction: column; justify-content: center; align-items: center; gap: 28px;
         transition: right 0.45s cubic-bezier(0.77, 0, 0.175, 1); z-index: 1001;
@@ -215,43 +294,77 @@
     }
 
     /* =========================================================================
-       HERO SEKCE (CINEMATIC PREMIERE ENTRANCE)
+       HERO SEKCE (VÁNOČNÍ ZIMNÍ PREMIÉRA)
        ========================================================================= */
     header {
       min-height: 100vh; min-height: 100svh;
       background: url('https://static.vecteezy.com/system/resources/previews/028/541/542/non_2x/popcorn-stand-cinema-shot-movie-theatre-popcorn-free-photo.jpg') center/cover no-repeat;
       display: flex; align-items: center; justify-content: center;
-      position: relative; text-align: center; padding: 120px 20px 80px;
+      position: relative; text-align: center; padding: 130px 20px 80px;
       overflow: hidden;
     }
     header::before {
       content: ""; position: absolute; inset: 0;
       background:
-        radial-gradient(ellipse at center, rgba(212, 175, 55, 0.12) 0%, transparent 55%),
-        linear-gradient(180deg, rgba(5,5,7,0.72) 0%, rgba(5,5,7,0.45) 45%, var(--bg-void) 100%);
+        radial-gradient(ellipse at 50% 35%, rgba(212, 175, 55, 0.22) 0%, transparent 52%),
+        radial-gradient(ellipse at 20% 20%, rgba(158, 27, 50, 0.28) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 25%, rgba(19, 59, 43, 0.32) 0%, transparent 52%),
+        linear-gradient(180deg, rgba(6, 8, 14, 0.72) 0%, rgba(6, 8, 14, 0.48) 45%, var(--bg-void) 100%);
       z-index: 0;
     }
+
+    /* Dekorativní vánoční větev a baňky v rozích Hero sekce */
+    .hero-xmas-decor {
+      position: absolute;
+      top: 76px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 4%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.9;
+    }
+    .hero-ornament-cluster {
+      width: 140px;
+      height: 150px;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.75));
+      animation: gentleSway 5s ease-in-out infinite alternate;
+      transform-origin: top center;
+    }
+    .hero-ornament-cluster.right {
+      animation-delay: 1.5s;
+    }
+    @keyframes gentleSway {
+      0% { transform: rotate(-2deg); }
+      100% { transform: rotate(2deg); }
+    }
+    @media (max-width: 768px) {
+      .hero-ornament-cluster { width: 88px; height: 95px; }
+    }
+
     header .content {
       position: relative; z-index: 1; width: 100%; max-width: 980px;
       display: flex; flex-direction: column; align-items: center;
     }
     .hero-eyebrow {
       display: inline-flex; align-items: center; gap: 10px;
-      padding: 7px 18px; border-radius: 999px;
-      background: rgba(12, 12, 16, 0.75);
-      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 8px 20px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(158, 27, 50, 0.32), rgba(12, 14, 22, 0.82));
+      border: 1px solid rgba(212, 175, 55, 0.55);
       backdrop-filter: blur(12px);
       font-size: 0.78rem; font-weight: 700; letter-spacing: 2px;
       text-transform: uppercase; color: var(--gold-light);
       margin-bottom: 24px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.16);
     }
     .hero-eyebrow .dot-live {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--gold);
-      box-shadow: 0 0 10px var(--gold);
+      width: 8px; height: 8px; border-radius: 50%; background: var(--gold-light);
+      box-shadow: 0 0 12px var(--gold), 0 0 18px var(--xmas-red-bright);
       animation: pulseDot 2s infinite;
     }
-    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.4); } }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.4); } }
 
     header h1 {
       font-family: 'Poppins', sans-serif;
@@ -259,11 +372,12 @@
       font-weight: 800;
       margin-bottom: 15px;
       line-height: 1.1;
-      background: linear-gradient(to right, #fff, #d4af37, #fff);
+      background: linear-gradient(to right, #ffffff, #faecc0, #d4af37, #faecc0, #ffffff);
       background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       animation: shine 5s linear infinite;
+      filter: drop-shadow(0 6px 28px rgba(212, 175, 55, 0.25));
     }
     @keyframes shine { to { background-position: 200% center; } }
 
@@ -272,7 +386,7 @@
       max-width: 660px;
       margin: 0 auto 36px auto;
       line-height: 1.75;
-      color: rgba(244, 244, 246, 0.9);
+      color: rgba(246, 246, 250, 0.94);
       font-weight: 400;
     }
 
@@ -285,25 +399,25 @@
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
       color: var(--bg-void); font-weight: 800; font-size: 0.92rem;
       text-transform: uppercase; letter-spacing: 1px; text-decoration: none;
-      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.32);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.36), 0 0 18px rgba(224, 49, 75, 0.2);
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .btn-gold-primary:hover {
       transform: translateY(-3px);
-      box-shadow: 0 18px 38px rgba(212, 175, 55, 0.5);
+      box-shadow: 0 18px 38px rgba(212, 175, 55, 0.55);
     }
     .btn-glass-secondary {
       display: inline-flex; align-items: center; gap: 10px;
       padding: 15px 28px; border-radius: 14px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: rgba(158, 27, 50, 0.18);
+      border: 1px solid rgba(212, 175, 55, 0.5);
       backdrop-filter: blur(14px);
       color: #fff; font-weight: 700; font-size: 0.92rem;
       text-transform: uppercase; letter-spacing: 1px; text-decoration: none;
       transition: all 0.3s ease;
     }
     .btn-glass-secondary:hover {
-      background: rgba(212, 175, 55, 0.14);
+      background: rgba(212, 175, 55, 0.18);
       border-color: var(--gold-light);
       transform: translateY(-3px);
     }
@@ -311,8 +425,8 @@
     .scroll-cue {
       position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
       display: flex; flex-direction: column; align-items: center; gap: 8px;
-      color: var(--text-muted); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
-      opacity: 0.7; z-index: 2;
+      color: var(--gold-light); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+      opacity: 0.85; z-index: 2;
     }
     .scroll-cue-line {
       width: 1px; height: 34px;
@@ -322,7 +436,7 @@
     @keyframes scrollLine { 0% { transform: scaleY(0.3); opacity: 0.3; } 50% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(0.3); opacity: 0.3; } }
 
     /* =========================================================================
-       SEKCE OBECNĚ & NADPISY
+       SEKCE OBECNĚ & VÁNOČNÍ NADPISY
        ========================================================================= */
     section { padding: 80px 5%; position: relative; overflow: hidden; }
     @media (min-width: 768px) { section { padding: 120px 8%; } }
@@ -331,10 +445,17 @@
       text-align: center; max-width: 760px; margin: 0 auto 50px;
     }
     .section-kicker {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.75rem; font-weight: 800; letter-spacing: 2.5px;
-      text-transform: uppercase; color: var(--gold);
+      text-transform: uppercase; color: var(--gold-light);
       margin-bottom: 10px;
+    }
+    .section-kicker::before {
+      content: "❄";
+      color: var(--gold);
+      font-size: 0.85rem;
     }
     section h2 {
       font-family: var(--font-display);
@@ -343,41 +464,49 @@
       font-weight: 700;
       line-height: 1.18;
       letter-spacing: 1px;
+      text-shadow: 0 4px 24px rgba(212, 175, 55, 0.16);
     }
     section h2::after {
-      content: ""; display: block; width: 70px; height: 3px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      margin: 18px auto 0;
-      border-radius: 2px;
+      content: "✦";
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 110px;
+      height: 16px;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      background:
+        linear-gradient(90deg, transparent, var(--gold), transparent) center / 100% 2px no-repeat;
+      margin: 16px auto 0;
     }
 
     /* =========================================================================
-       SEKCE PROGRAMU (INTERMISSION / SEZÓNA 2027)
+       SEKCE PROGRAMU (VÁNOČNÍ KARTA)
        ========================================================================= */
     .program-intermission-card {
       max-width: 820px;
       margin: 0 auto;
       text-align: center;
-      background: linear-gradient(145deg, rgba(22, 22, 30, 0.85), rgba(10, 10, 14, 0.96));
+      background: linear-gradient(145deg, rgba(28, 18, 26, 0.88), rgba(10, 12, 18, 0.96));
       border: 1px solid var(--border-gold);
       border-radius: 28px;
       padding: 50px 30px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.78), 0 0 35px rgba(158, 27, 50, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       position: relative;
       overflow: hidden;
     }
     .program-intermission-card::before {
       content: "";
       position: absolute; top: -50%; left: 50%; transform: translateX(-50%);
-      width: 340px; height: 220px;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.16), transparent 70%);
+      width: 380px; height: 240px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.2), rgba(224, 49, 75, 0.08), transparent 70%);
       pointer-events: none;
     }
     .movie-badge {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(212, 175, 55, 0.12);
+      background: linear-gradient(135deg, rgba(158, 27, 50, 0.28), rgba(212, 175, 55, 0.14));
       color: var(--gold-light);
-      border: 1px solid rgba(212, 175, 55, 0.4);
+      border: 1px solid rgba(212, 175, 55, 0.45);
       padding: 6px 16px;
       border-radius: 999px;
       font-size: 0.78rem;
@@ -433,8 +562,8 @@
       .kino-features { grid-template-columns: 1fr 1fr; }
     }
     .feature-card {
-      background: linear-gradient(145deg, rgba(20, 20, 28, 0.7), rgba(11, 11, 15, 0.9));
-      border: 1px solid var(--border-subtle);
+      background: linear-gradient(145deg, rgba(22, 20, 30, 0.78), rgba(11, 12, 18, 0.92));
+      border: 1px solid rgba(212, 175, 55, 0.16);
       padding: 24px;
       border-radius: 20px;
       backdrop-filter: blur(14px);
@@ -445,12 +574,12 @@
     .feature-card:hover {
       border-color: var(--border-gold);
       transform: translateY(-4px);
-      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.55), 0 0 24px rgba(212, 175, 55, 0.12);
     }
     .feature-icon-box {
       width: 42px; height: 42px; border-radius: 12px;
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(158, 27, 50, 0.16));
+      border: 1px solid rgba(212, 175, 55, 0.35);
       display: flex; align-items: center; justify-content: center;
       font-size: 1.25rem; margin-bottom: 14px;
     }
@@ -471,14 +600,14 @@
     .spec-tag {
       font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px;
       padding: 4px 10px; border-radius: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #d4d4d8;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      color: #e4e4e7;
     }
 
     #map-wrapper {
       width: 100%; height: 360px; padding: 3px;
-      background: linear-gradient(135deg, var(--gold), rgba(212, 175, 55, 0.15), #1a1508);
+      background: linear-gradient(135deg, var(--gold), var(--xmas-red), var(--xmas-emerald), #1a1508);
       border-radius: 26px;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
       position: relative;
@@ -487,7 +616,6 @@
     #map { height: 100%; width: 100%; border-radius: 24px; z-index: 1; background: #0c0c10; }
     @media (min-width: 768px) { #map { border-radius: 28px; } }
 
-    /* Tmavý kino filtr pro mapové dlaždice */
     #map .leaflet-tile-pane {
       filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(95%) sepia(22%);
     }
@@ -498,7 +626,7 @@
     }
 
     /* =========================================================================
-       VIRTUÁLNÍ 3D PROHLÍDKA KINA (SPATIAL CONTROL DECK)
+       VIRTUÁLNÍ 3D PROHLÍDKA KINA (SPATIAL CONTROL DECK — VÁNOČNÍ SÁL)
        ========================================================================= */
     .virtual-tour-wrapper {
       max-width: 1240px;
@@ -522,8 +650,8 @@
       margin-bottom: 18px;
     }
     .vt-btn {
-      background: rgba(18, 18, 24, 0.85);
-      border: 1px solid rgba(212, 175, 55, 0.32);
+      background: rgba(18, 18, 26, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.35);
       color: var(--text-main);
       padding: 10px 18px;
       border-radius: 12px;
@@ -541,7 +669,7 @@
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
       color: var(--bg-void);
       border-color: var(--gold-light);
-      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.38);
       font-weight: 700;
     }
 
@@ -551,20 +679,21 @@
       height: 500px;
       border-radius: 26px;
       overflow: hidden;
-      border: 1.5px solid rgba(212, 175, 55, 0.4);
-      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.9), 0 0 40px rgba(212, 175, 55, 0.08);
-      background: linear-gradient(135deg, #1a0b2e 0%, #3b1d5e 28%, #0f4c81 62%, #ff6b35 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.92), 0 0 42px rgba(212, 175, 55, 0.14);
+      background: linear-gradient(135deg, #0b162c 0%, #1a3a2f 45%, #4a1222 100%);
       transition: background 0.8s ease;
       user-select: none;
     }
     @media (min-width: 768px) {
       .vt-stage { height: 620px; }
     }
+    /* Vánoční zimní polární záře & sváteční paleta pro 3D scénu */
     .vt-stage.bg-aurora {
-      background: radial-gradient(circle at 20% 25%, #ff2a85 0%, transparent 45%),
-                  radial-gradient(circle at 80% 30%, #00d2ff 0%, transparent 50%),
-                  radial-gradient(circle at 50% 85%, #ff9a00 0%, transparent 55%),
-                  linear-gradient(135deg, #160933 0%, #0b2545 50%, #2b0f3a 100%);
+      background: radial-gradient(circle at 20% 25%, rgba(224, 49, 75, 0.42) 0%, transparent 45%),
+                  radial-gradient(circle at 80% 30%, rgba(31, 157, 107, 0.42) 0%, transparent 50%),
+                  radial-gradient(circle at 50% 85%, rgba(212, 175, 55, 0.35) 0%, transparent 55%),
+                  linear-gradient(135deg, #080d1e 0%, #0d2b22 50%, #2c0b16 100%);
     }
     .vt-stage.bg-sunset {
       background: radial-gradient(circle at 75% 20%, #ffbe0b 0%, transparent 45%),
@@ -598,10 +727,10 @@
       z-index: 10;
     }
     .vt-badge {
-      background: rgba(8, 8, 12, 0.78);
+      background: rgba(8, 10, 16, 0.8);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(212, 175, 55, 0.4);
+      border: 1px solid rgba(212, 175, 55, 0.45);
       color: var(--text-main);
       padding: 8px 14px;
       border-radius: 12px;
@@ -617,9 +746,9 @@
       justify-content: flex-end;
     }
     .vt-mini-btn {
-      background: rgba(8, 8, 12, 0.82);
+      background: rgba(8, 10, 16, 0.84);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(212, 175, 55, 0.42);
+      border: 1px solid rgba(212, 175, 55, 0.45);
       color: var(--gold-light);
       padding: 8px 13px;
       border-radius: 10px;
@@ -653,7 +782,7 @@
     .vt-hotspot {
       position: absolute;
       transform: translate(-50%, -50%);
-      background: rgba(10, 10, 14, 0.86);
+      background: rgba(10, 12, 18, 0.88);
       border: 1.5px solid var(--gold);
       color: #fff;
       padding: 5px 12px;
@@ -667,7 +796,7 @@
       align-items: center;
       gap: 6px;
       white-space: nowrap;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75), 0 0 12px rgba(212, 175, 55, 0.3);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75), 0 0 12px rgba(212, 175, 55, 0.35);
       transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
     }
     .vt-hotspot:hover {
@@ -691,7 +820,7 @@
       left: 18px;
       right: 18px;
       max-width: 460px;
-      background: rgba(10, 10, 14, 0.94);
+      background: rgba(10, 12, 18, 0.95);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--gold);
@@ -740,7 +869,7 @@
       align-items: center;
       gap: 8px;
       margin-top: 16px;
-      background: rgba(16, 16, 22, 0.75);
+      background: rgba(16, 18, 28, 0.78);
       border: 1px solid var(--border-gold);
       padding: 14px 18px;
       border-radius: 18px;
@@ -766,7 +895,7 @@
     .timeline { position: relative; max-width: 860px; margin: auto; padding: 20px 0; }
     .timeline::before {
       content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
-      background: linear-gradient(to bottom, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+      background: linear-gradient(to bottom, transparent, var(--xmas-red-bright), var(--gold-light), var(--xmas-emerald), transparent);
       transform: translateX(-50%);
     }
     .event { position: relative; width: 50%; padding: 20px 24px; }
@@ -776,15 +905,15 @@
     .event::before {
       content: ""; position: absolute; top: 36px; width: 16px; height: 16px;
       border-radius: 50%; background: var(--gold); border: 3px solid var(--bg-void); z-index: 2;
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.8);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.9), 0 0 10px rgba(224, 49, 75, 0.6);
     }
     .event:nth-child(odd)::before { right: -8px; }
     .event:nth-child(even)::before { left: -8px; }
 
     .event-content {
-      background: linear-gradient(145deg, rgba(20, 20, 28, 0.75), rgba(11, 11, 15, 0.92));
+      background: linear-gradient(145deg, rgba(22, 20, 30, 0.78), rgba(11, 12, 18, 0.92));
       padding: 20px 22px; border-radius: 18px;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid rgba(212, 175, 55, 0.16);
       backdrop-filter: blur(12px);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
       transition: all 0.3s ease;
@@ -806,7 +935,7 @@
     }
 
     /* =========================================================================
-       KINOID REGISTRACE (VIP MEMBERSHIP SHOWCASE)
+       KINOID REGISTRACE (VÁNOČNÍ VIP KARTA)
        ========================================================================= */
     .card-section {
       display: flex; justify-content: center;
@@ -816,39 +945,48 @@
     @media (min-width: 768px) { .card-section { background-attachment: fixed; padding: 120px 8%; } }
     .card-section::before {
       content: ''; position: absolute; inset: 0;
-      background: radial-gradient(circle at center, rgba(5, 5, 7, 0.78), rgba(5, 5, 7, 0.95));
+      background: radial-gradient(circle at center, rgba(18, 10, 18, 0.78), rgba(5, 6, 11, 0.95));
     }
 
     .kinoid-wrapper {
       position: relative; z-index: 1;
       display: grid; grid-template-columns: 1fr; gap: 36px;
       max-width: 1080px; width: 100%; align-items: center;
-      background: linear-gradient(145deg, rgba(20, 20, 28, 0.78), rgba(10, 10, 14, 0.92));
+      background: linear-gradient(145deg, rgba(26, 18, 28, 0.82), rgba(10, 12, 18, 0.94));
       backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px);
       padding: 34px 22px; border-radius: 28px;
       border: 1px solid var(--border-gold);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), 0 0 40px rgba(158, 27, 50, 0.16);
     }
     @media (min-width: 880px) {
       .kinoid-wrapper { grid-template-columns: 1fr 1.05fr; padding: 50px 46px; }
     }
 
-    /* Vizuální náhled VIP karty KinoID */
+    /* Vizuální náhled VIP karty KinoID — Vánoční samet & zlato */
     .vip-card-preview {
-      background: linear-gradient(135deg, #1b1710 0%, #0d0c0f 55%, #241d11 100%);
-      border: 1px solid rgba(212, 175, 55, 0.55);
+      background: linear-gradient(135deg, #380d19 0%, #121018 52%, #133627 100%);
+      border: 1px solid rgba(212, 175, 55, 0.65);
       border-radius: 22px;
       padding: 28px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.2);
       margin-bottom: 22px;
+    }
+    .vip-card-preview::before {
+      content: "❄";
+      position: absolute;
+      right: 18px;
+      bottom: -14px;
+      font-size: 5.5rem;
+      color: rgba(250, 236, 192, 0.08);
+      pointer-events: none;
     }
     .vip-card-preview::after {
       content: "";
       position: absolute; top: -40%; right: -20%;
       width: 220px; height: 220px;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.25), transparent 70%);
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.3), transparent 70%);
       pointer-events: none;
     }
     .vip-card-top {
@@ -861,13 +999,13 @@
     .vip-card-chip {
       width: 38px; height: 26px; border-radius: 6px;
       background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
-      opacity: 0.85;
+      opacity: 0.9;
     }
     .vip-card-perk {
       font-size: 1.45rem; font-weight: 800; color: #fff; margin-bottom: 4px;
     }
     .vip-card-sub {
-      font-size: 0.82rem; color: var(--gold-light); opacity: 0.9;
+      font-size: 0.82rem; color: var(--gold-light); opacity: 0.92;
     }
 
     .kinoid-perks-list {
@@ -886,40 +1024,40 @@
     /* FORMULÁŘE */
     form input:not([type="checkbox"]), form select, .modal-content input:not([type="checkbox"]), .glass-card-form input:not([type="checkbox"]) {
       width: 100%; padding: 15px 18px; margin-bottom: 14px;
-      border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(5, 5, 8, 0.72); color: #fff; font-family: var(--font-sans);
+      border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(5, 6, 11, 0.76); color: #fff; font-family: var(--font-sans);
       font-size: 0.95rem; -webkit-appearance: none; transition: all 0.25s ease;
       display: block;
     }
     form input:not([type="checkbox"]):focus, form select:focus, .modal-content input:not([type="checkbox"]):focus, .glass-card-form input:not([type="checkbox"]):focus {
       outline: none; border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
-      background: rgba(8, 8, 12, 0.95);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+      background: rgba(8, 10, 16, 0.96);
     }
     form button, .modal-content button, .glass-card-form button {
       width: 100%; padding: 16px; border-radius: 14px; border: none;
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
       color: var(--bg-void); font-family: var(--font-sans);
       font-weight: 800; text-transform: uppercase; letter-spacing: 1px; font-size: 0.98rem;
-      transition: all 0.3s ease; box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+      transition: all 0.3s ease; box-shadow: 0 10px 25px rgba(212, 175, 55, 0.28);
       margin-top: 6px; display: block;
     }
     form button:hover, .modal-content button:hover, .glass-card-form button:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 32px rgba(212, 175, 55, 0.42);
+      box-shadow: 0 16px 32px rgba(212, 175, 55, 0.45);
     }
 
     /* =========================================================================
-       ORIGINALS SEKCE (FESTIVAL PREMIERE SHOWCASE)
+       ORIGINALS SEKCE (ZIMNÍ PREMIÉRA)
        ========================================================================= */
     .originals-showcase {
       max-width: 920px;
       margin: 0 auto;
-      background: linear-gradient(145deg, rgba(20, 20, 26, 0.85), rgba(9, 9, 13, 0.96));
+      background: linear-gradient(145deg, rgba(24, 20, 30, 0.88), rgba(9, 10, 16, 0.96));
       border: 1px solid var(--border-gold);
       border-radius: 28px;
       padding: 36px 24px;
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.82);
       position: relative;
       overflow: hidden;
     }
@@ -930,7 +1068,7 @@
       text-align: center;
       margin-bottom: 36px;
       padding-bottom: 28px;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.24);
       font-size: 1.02rem;
       line-height: 1.8;
       color: var(--text-muted);
@@ -938,15 +1076,15 @@
     .originals-intro-text strong { color: #fff; }
 
     .originals-movie-card {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.06), rgba(0, 0, 0, 0.4));
-      border: 1px solid rgba(212, 175, 55, 0.25);
+      background: linear-gradient(135deg, rgba(158, 27, 50, 0.14), rgba(212, 175, 55, 0.08), rgba(0, 0, 0, 0.45));
+      border: 1px solid rgba(212, 175, 55, 0.3);
       border-radius: 22px;
       padding: 32px 24px;
       text-align: center;
     }
     .originals-badge {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(212, 175, 55, 0.14);
+      background: rgba(212, 175, 55, 0.15);
       color: var(--gold-light);
       padding: 6px 16px;
       border-radius: 999px;
@@ -954,7 +1092,7 @@
       font-weight: 700;
       letter-spacing: 1px;
       margin-bottom: 14px;
-      border: 1px solid rgba(212, 175, 55, 0.35);
+      border: 1px solid rgba(212, 175, 55, 0.4);
     }
     .originals-movie-card h3 {
       font-family: var(--font-display);
@@ -963,7 +1101,7 @@
       letter-spacing: 4px;
       margin: 6px 0 16px;
       font-weight: 800;
-      text-shadow: 0 4px 20px rgba(212, 175, 55, 0.25);
+      text-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
     }
     .originals-movie-card p {
       font-size: 1.02rem;
@@ -974,20 +1112,20 @@
     }
 
     /* =========================================================================
-       PODPORA (S TLAČÍTKEM KOPÍROVÁNÍ ÚČTU)
+       PODPORA (VÁNOČNÍ DÁRCE)
        ========================================================================= */
     .support-card {
       max-width: 680px; margin: 0 auto;
-      background: linear-gradient(145deg, rgba(20, 20, 28, 0.75), rgba(10, 10, 14, 0.92));
-      border: 1px solid var(--border-subtle);
+      background: linear-gradient(145deg, rgba(24, 20, 30, 0.8), rgba(10, 12, 18, 0.94));
+      border: 1px solid rgba(212, 175, 55, 0.25);
       border-radius: 24px; padding: 38px 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.68);
     }
     .bank-account-box {
       display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px;
       margin: 18px 0 14px;
       padding: 12px 20px;
-      background: rgba(5, 5, 8, 0.8);
+      background: rgba(5, 6, 11, 0.85);
       border: 1px solid var(--border-gold);
       border-radius: 14px;
     }
@@ -1020,7 +1158,7 @@
     .cinema-hall {
       margin: 18px auto 24px; padding: 20px;
       background: rgba(0, 0, 0, 0.45); border-radius: 18px;
-      border: 1px solid rgba(212, 175, 55, 0.15); max-width: 320px;
+      border: 1px solid rgba(212, 175, 55, 0.2); max-width: 320px;
       position: relative;
     }
     .screen {
@@ -1029,7 +1167,7 @@
       box-shadow: 0 4px 16px rgba(212, 175, 55, 0.75);
     }
     .screen-text {
-      font-size: 0.7rem; color: rgba(212, 175, 55, 0.7);
+      font-size: 0.7rem; color: rgba(212, 175, 55, 0.75);
       text-transform: uppercase; letter-spacing: 2px;
       margin-top: -25px; margin-bottom: 24px;
     }
@@ -1072,18 +1210,18 @@
     input[type="checkbox"]:checked::after { content: "✔"; font-size: 13px; color: var(--bg-void); font-weight: bold; }
 
     /* =========================================================================
-       MODÁLNÍ OKNA & VISION AI CHATBOT
+       MODÁLNÍ OKNA & VISION AI CHATBOT (VÁNOČNÍ STYL)
        ========================================================================= */
     .custom-modal {
       display: none; position: fixed; inset: 0;
-      background: rgba(3, 3, 5, 0.88);
+      background: rgba(3, 4, 8, 0.88);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       z-index: 2000; justify-content: center; align-items: center; padding: 20px;
       opacity: 0; transition: opacity 0.35s ease;
     }
     .custom-modal.active { display: flex; opacity: 1; }
     .modal-content {
-      background: linear-gradient(145deg, #16161e, #0a0a0e);
+      background: linear-gradient(145deg, #1b1622, #0a0b12);
       border: 1px solid var(--border-gold);
       padding: 36px 24px; border-radius: 24px; width: 100%; max-width: 450px;
       text-align: center; position: relative;
@@ -1100,20 +1238,20 @@
     #jarvin-button {
       position: fixed; right: 18px; bottom: 18px; width: 52px; height: 52px; border-radius: 50%;
       border: 1.5px solid var(--gold-light);
-      background: linear-gradient(135deg, #181820, #09090d);
+      background: linear-gradient(135deg, #3b1020, #0c1018);
       display: flex; align-items: center; justify-content: center; z-index: 1001;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), 0 0 18px rgba(212, 175, 55, 0.35);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), 0 0 20px rgba(212, 175, 55, 0.42);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
       color: var(--gold-light); font-size: 1.4rem; cursor: pointer;
     }
     @media (min-width: 768px) {
       #jarvin-button { width: 60px; height: 60px; right: 24px; bottom: 24px; font-size: 1.6rem; }
     }
-    #jarvin-button:hover { transform: scale(1.08); box-shadow: 0 15px 35px rgba(212, 175, 55, 0.5); }
+    #jarvin-button:hover { transform: scale(1.08); box-shadow: 0 15px 35px rgba(212, 175, 55, 0.55); }
 
     #jarvin-window {
       display: none; position: fixed; bottom: 82px; right: 18px; width: calc(100% - 36px); max-width: 390px;
-      background: rgba(13, 13, 18, 0.96);
+      background: rgba(13, 14, 22, 0.96);
       backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
       border-radius: 24px; border: 1px solid var(--border-gold);
       padding: 18px; z-index: 1001;
@@ -1156,20 +1294,20 @@
     #chat-log { height: 220px; overflow-y: auto; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; padding-right: 4px; }
     .bubble { padding: 10px 14px; border-radius: 16px; font-size: 0.88rem; max-width: 86%; line-height: 1.45; }
     .user { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--bg-void); align-self: flex-end; font-weight: 600; border-bottom-right-radius: 4px; }
-    .jarvin { background: rgba(255, 255, 255, 0.06); color: #f4f4f6; align-self: flex-start; border: 1px solid rgba(255, 255, 255, 0.08); border-bottom-left-radius: 4px; }
+    .jarvin { background: rgba(255, 255, 255, 0.07); color: #f4f4f6; align-self: flex-start; border: 1px solid rgba(212, 175, 55, 0.2); border-bottom-left-radius: 4px; }
 
     .chat-input-row { display: flex; gap: 8px; }
     .chat-input-row input { margin-bottom: 0; padding: 12px 14px; border-radius: 12px; font-size: 0.9rem; }
     .chat-input-row button { width: 46px; padding: 0; flex-shrink: 0; border-radius: 12px; font-size: 1.1rem; margin-top: 0; }
 
     /* =========================================================================
-       FOOTER
+       FOOTER (VÁNOČNÍ)
        ========================================================================= */
     footer {
       text-align: center;
       padding: 50px 20px 70px;
-      background: #040406;
-      border-top: 1px solid rgba(212, 175, 55, 0.14);
+      background: linear-gradient(180deg, #040509, #08070d);
+      border-top: 1px solid rgba(212, 175, 55, 0.22);
     }
     .footer-brand {
       font-family: var(--font-display);
@@ -1186,17 +1324,20 @@
       margin-top: 18px;
       padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(212, 175, 55, 0.25);
+      background: linear-gradient(135deg, rgba(158, 27, 50, 0.2), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(212, 175, 55, 0.32);
       font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 1.5px;
-      color: var(--text-muted);
+      color: var(--gold-light);
       text-transform: uppercase;
     }
   </style>
 </head>
 <body>
+
+  <!-- JEMNÝ VÁNOČNÍ SNÍH -->
+  <canvas id="snowfall-canvas"></canvas>
 
   <div id="scroll-progress"></div>
   <div class="cursor-dot"></div>
@@ -1299,18 +1440,77 @@
     </div>
   </nav>
 
+  <!-- VÁNOČNÍ SVĚTELNÝ ŘETĚZ POD NAVIGACÍ -->
+  <div class="xmas-garland-bar" aria-hidden="true">
+    <span class="xmas-bulb gold"></span><span class="xmas-bulb red"></span><span class="xmas-bulb emerald"></span>
+    <span class="xmas-bulb gold"></span><span class="xmas-bulb red"></span><span class="xmas-bulb emerald"></span>
+    <span class="xmas-bulb gold"></span><span class="xmas-bulb red"></span><span class="xmas-bulb emerald"></span>
+    <span class="xmas-bulb gold"></span><span class="xmas-bulb red"></span><span class="xmas-bulb emerald"></span>
+    <span class="xmas-bulb gold"></span><span class="xmas-bulb red"></span><span class="xmas-bulb emerald"></span>
+    <span class="xmas-bulb gold"></span><span class="xmas-bulb red"></span><span class="xmas-bulb emerald"></span>
+    <span class="xmas-bulb gold"></span><span class="xmas-bulb red"></span><span class="xmas-bulb emerald"></span>
+    <span class="xmas-bulb gold"></span><span class="xmas-bulb red"></span><span class="xmas-bulb emerald"></span>
+  </div>
+
   <!-- HERO SEKCE -->
   <header id="uvod">
+    <!-- Vánoční ozdoby v horních rozích -->
+    <div class="hero-xmas-decor" aria-hidden="true">
+      <svg class="hero-ornament-cluster" viewBox="0 0 140 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="36" y1="0" x2="36" y2="62" stroke="#d4af37" stroke-width="1.5"/>
+        <circle cx="36" cy="82" r="20" fill="url(#goldBall)" stroke="#faecc0" stroke-width="1"/>
+        <rect x="31" y="59" width="10" height="5" rx="1.5" fill="#d4af37"/>
+        <line x1="88" y1="0" x2="88" y2="92" stroke="#d4af37" stroke-width="1.5"/>
+        <circle cx="88" cy="116" r="24" fill="url(#redBall)" stroke="#d4af37" stroke-width="1.2"/>
+        <rect x="82" y="89" width="12" height="6" rx="1.5" fill="#d4af37"/>
+        <path d="M88 103 L91 111 L99 111 L93 116 L95 124 L88 119 L81 124 L83 116 L77 111 L85 111 Z" fill="#faecc0" opacity="0.85"/>
+        <defs>
+          <radialGradient id="goldBall" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#fff6d1"/>
+            <stop offset="50%" stop-color="#d4af37"/>
+            <stop offset="100%" stop-color="#6e530e"/>
+          </radialGradient>
+          <radialGradient id="redBall" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ff758f"/>
+            <stop offset="45%" stop-color="#b51d36"/>
+            <stop offset="100%" stop-color="#4a0914"/>
+          </radialGradient>
+        </defs>
+      </svg>
+
+      <svg class="hero-ornament-cluster right" viewBox="0 0 140 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="52" y1="0" x2="52" y2="92" stroke="#d4af37" stroke-width="1.5"/>
+        <circle cx="52" cy="116" r="24" fill="url(#emeraldBall)" stroke="#d4af37" stroke-width="1.2"/>
+        <rect x="46" y="89" width="12" height="6" rx="1.5" fill="#d4af37"/>
+        <circle cx="52" cy="116" r="7" stroke="#faecc0" stroke-width="1.2" opacity="0.8"/>
+        <line x1="104" y1="0" x2="104" y2="62" stroke="#d4af37" stroke-width="1.5"/>
+        <circle cx="104" cy="82" r="20" fill="url(#goldBall2)" stroke="#faecc0" stroke-width="1"/>
+        <rect x="99" y="59" width="10" height="5" rx="1.5" fill="#d4af37"/>
+        <defs>
+          <radialGradient id="emeraldBall" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#7ef2c2"/>
+            <stop offset="45%" stop-color="#1b6b4c"/>
+            <stop offset="100%" stop-color="#09291c"/>
+          </radialGradient>
+          <radialGradient id="goldBall2" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#fff6d1"/>
+            <stop offset="50%" stop-color="#d4af37"/>
+            <stop offset="100%" stop-color="#6e530e"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+
     <div class="content" data-aos="fade-up" data-aos-duration="1200">
       <div class="hero-eyebrow">
         <span class="dot-live"></span>
-        <span>Sezóna začíná na jaře roku 2027</span>
+        <span>🎄 Vánoční edice • Sezóna začíná na jaře roku 2027</span>
       </div>
       <h1>Kino ve mlýně</h1>
       <p>Soukromé kino ve Vémyslicích – tento rok jsme poprvé otevřeli! Zažijte filmovou atmosféru v historických prostorách s kapacitou pouhých 6 míst.</p>
       <div class="hero-actions">
-        <a href="#virtualni-kino" class="btn-gold-primary">🎥 Prohlédnout 3D sál</a>
-        <a href="#kinoid" class="btn-glass-secondary">🆔 Získat KinoID</a>
+        <a href="#virtualni-kino" class="btn-gold-primary">🎄 Prohlédnout vánoční 3D sál</a>
+        <a href="#kinoid" class="btn-glass-secondary">🎁 Získat KinoID</a>
       </div>
     </div>
     <div class="scroll-cue">
@@ -1327,7 +1527,7 @@
     </div>
     
     <div class="program-intermission-card" data-aos="fade-up" data-aos-delay="150">
-      <span class="movie-badge">🎬 Přestávka &amp; Úpravy</span>
+      <span class="movie-badge">🎄 Vánoční přestávka &amp; Úpravy</span>
       <h3>Sezóna kina začíná na jaře roku 2027</h3>
       <p>
         Teď máme volno a probíhají úpravy kina, abychom pro vás vše připravili v ještě lepší kvalitě. Těšíme se na vás opět na jaře roku 2027!
@@ -1384,13 +1584,13 @@
   </section>
 
   <!-- VIRTUÁLNÍ 3D PROHLÍDKA KINA -->
-  <section id="virtualni-kino" style="background: #060609;">
+  <section id="virtualni-kino" style="background: #060811;">
     <div class="section-header" data-aos="fade-up">
-      <span class="section-kicker">Kino OS 27 • Spatial Engine</span>
+      <span class="section-kicker">Kino OS 27 • Vánoční 3D Sál</span>
       <h2>Prohlédni si kino virtuálně</h2>
     </div>
     <p class="virtual-tour-subtitle" data-aos="fade-up" data-aos-delay="100">
-      Projdi si náš komorní 3D sál ve mlýně. 
+      Projdi si náš komorní 3D sál ve mlýně ve sváteční vánoční atmosféře. 
     </p>
 
     <div class="virtual-tour-wrapper" data-aos="zoom-in" data-aos-delay="150">
@@ -1403,7 +1603,7 @@
         <button class="vt-btn" data-cam="couches" onclick="set3DCamera('couches', this)">🔄 Pohled na gauče</button>
       </div>
 
-      <!-- 3D Plátno scény s barevným pozadím -->
+      <!-- 3D Plátno scény s vánočním pozadím -->
       <div class="vt-stage bg-aurora" id="vt-stage">
         <canvas id="cinema-3d-canvas"></canvas>
         <div class="vt-hover-tooltip" id="vt-hover-tooltip">🪑 Klikni a posaď se</div>
@@ -1411,7 +1611,7 @@
         <!-- Horní HUD ovládání -->
         <div class="vt-hud-top">
           <div class="vt-badge">
-            <strong>3D Prohlídka:</strong> Klikni na sedadlo pro posazení • Tažením otáčej • Kolečkem přibliž
+            <strong>🎄 3D Prohlídka:</strong> Klikni na sedadlo pro posazení • Tažením otáčej • Kolečkem přibliž
           </div>
           <div class="vt-top-actions">
             <button class="vt-mini-btn" id="vt-lights-btn" onclick="toggleCinemaLights()" title="Přepnout režim osvětlení v sále">💡 Zhasnout sál</button>
@@ -1432,6 +1632,7 @@
         <button class="vt-hotspot" id="hs-tesla-right" onclick="open3DInfo('teslaRight')"><span class="hs-dot"></span> Tesla (P)</button>
         <button class="vt-hotspot" id="hs-couch1" onclick="open3DInfo('couch1')"><span class="hs-dot"></span> 1. gauč (1–3)</button>
         <button class="vt-hotspot" id="hs-couch2" onclick="open3DInfo('couch2')"><span class="hs-dot"></span> 2. gauč (4–6)</button>
+        <button class="vt-hotspot" id="hs-xmastree" onclick="open3DInfo('xmasTree')"><span class="hs-dot"></span> 🎄 Stromeček</button>
 
         <!-- Informační karta při rozkliknutí komponenty nebo posazení na sedadlo -->
         <div class="vt-info-drawer" id="vt-info-drawer">
@@ -1491,7 +1692,7 @@
       <div>
         <div class="vip-card-preview">
           <div class="vip-card-top">
-            <span class="vip-card-logo">KINO VE MLÝNĚ</span>
+            <span class="vip-card-logo">🎄 KINO VE MLÝNĚ</span>
             <div class="vip-card-chip"></div>
           </div>
           <div class="vip-card-perk">Sleva 10 % &amp; VIP přístup</div>
@@ -1514,7 +1715,7 @@
           <input type="email" name="Email" placeholder="E-mail" required>
           <input type="hidden" name="_subject" value="Nová registrace KinoID">
           <input type="hidden" name="_next" value="https://jakubhitl.github.io/kinoveml-n-/diky.html">
-          <button type="submit">Vytvořit KinoID</button>
+          <button type="submit">🎁 Vytvořit KinoID</button>
           <input type="hidden" name="_captcha" value="false">
         </form>
       </div>
@@ -1564,22 +1765,22 @@
 
   <!-- FOOTER -->
   <footer>
-    <div class="footer-brand">KINO VE MLÝNĚ</div>
+    <div class="footer-brand">🎄 KINO VE MLÝNĚ 🎄</div>
     <p><a href="mailto:kinovemlyne@seznam.cz">kinovemlyne@seznam.cz</a></p>
-    <div class="footer-os-tag">Kino OS 27.1</div>
+    <div class="footer-os-tag">Kino OS 27.1 • Vánoční edice</div>
   </footer>
 
   <!-- VISION AI ASISTENT -->
-  <button id="jarvin-button" onclick="toggleJarvin()" title="Vision AI Asistent">✨</button>
+  <button id="jarvin-button" onclick="toggleJarvin()" title="Vision AI Asistent">🎄</button>
 
   <div id="jarvin-window">
     <div class="vision-header">
-      <h3>✨ Vision AI</h3>
+      <h3>🎄 Vision AI</h3>
       <button class="vision-close" onclick="toggleJarvin()">&times;</button>
     </div>
     
     <div id="chat-log">
-      <div class="bubble jarvin">Dobrý den! Jak vám mohu pomoci?</div>
+      <div class="bubble jarvin">Dobrý den a krásné Vánoce! Jak vám mohu pomoci?</div>
     </div>
     <div class="chat-input-row">
       <input type="text" id="user-input" placeholder="Zeptejte se..." onkeydown="if(event.key==='Enter') jarvinReply()">
@@ -1597,6 +1798,57 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   
   <script>
+    // --- JEMNÉ VÁNOČNÍ SNĚŽENÍ (CANVAS) ---
+    (function initSnowfall() {
+      const snowCanvas = document.getElementById('snowfall-canvas');
+      if (!snowCanvas) return;
+      const ctx = snowCanvas.getContext('2d');
+      let w = snowCanvas.width = window.innerWidth;
+      let h = snowCanvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        w = snowCanvas.width = window.innerWidth;
+        h = snowCanvas.height = window.innerHeight;
+      });
+
+      const flakeCount = Math.min(75, Math.floor(w / 18));
+      const flakes = Array.from({ length: flakeCount }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1.1 + Math.random() * 2.5,
+        speedY: 0.45 + Math.random() * 0.95,
+        speedX: (Math.random() - 0.5) * 0.45,
+        phase: Math.random() * Math.PI * 2,
+        isGold: Math.random() < 0.22
+      }));
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.phase += 0.015;
+          f.y += f.speedY;
+          f.x += f.speedX + Math.sin(f.phase) * 0.32;
+
+          if (f.y > h + 6) {
+            f.y = -6;
+            f.x = Math.random() * w;
+          }
+          if (f.x > w + 6) f.x = -6;
+          if (f.x < -6) f.x = w + 6;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = f.isGold
+            ? 'rgba(250, 236, 192, 0.55)'
+            : 'rgba(255, 255, 255, 0.52)';
+          ctx.fill();
+        }
+        requestAnimationFrame(drawSnow);
+      }
+      requestAnimationFrame(drawSnow);
+    })();
+
     // --- KOPÍROVÁNÍ ČÍSLA ÚČTU ---
     function copyBankAccount() {
       const acc = document.getElementById('bank-acc-text').innerText.trim();
@@ -1825,7 +2077,7 @@
       setTimeout(() => {
         var map = L.map("map").setView([49.0239, 16.2558], 16);
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
-        L.marker([49.0239, 16.2558]).addTo(map).bindPopup("<b>Kino ve mlýně</b><br>Steinmetzův mlýn, Vémyslice").openPopup();
+        L.marker([49.0239, 16.2558]).addTo(map).bindPopup("<b>🎄 Kino ve mlýně</b><br>Steinmetzův mlýn, Vémyslice").openPopup();
         setTimeout(() => { map.invalidateSize(); }, 400);
       }, 200);
     };
@@ -1916,18 +2168,18 @@
     }
 
     // =========================================================================
-    // 3D VIRTUÁLNÍ PROHLÍDKA KINA VE MLÝNĚ (Three.js Spatial Engine)
+    // 3D VIRTUÁLNÍ PROHLÍDKA KINA VE MLÝNĚ (Three.js Vánoční Spatial Engine)
     // =========================================================================
     const infoDatabase3D = {
       screen: {
         tag: "Projekce • 120 palců",
         title: "Projekční plátno (úhlopříčka 120 palců)",
-        desc: "Velkoformátové projekční plátno o úhlopříčce cca 120 palců (šířka přes 2,6 metru) zavěšené na historické kamenné zdi mlýna. Obraz zajišťuje projektor BenQ ve Full HD kvalitě. Na plátně se nyní promítá ukázka filmu Mlynář a pozvánka na Vémyslický háček 2027 (velké finále 5. června)."
+        desc: "Velkoformátové projekční plátno o úhlopříčce cca 120 palců (šířka přes 2,6 metru) zavěšené na historické kamenné zdi mlýna a ozdobené vánočním světelným řetězem. Obraz zajišťuje projektor BenQ ve Full HD kvalitě."
       },
       projector: {
         tag: "Obraz • Full HD 1080p",
         title: "Projektor BenQ Full HD",
-        desc: "Stropní projektor BenQ s ostrým Full HD rozlišením, který promítá obraz přes celý sál přímo na 120\" plátno. Vyzkoušej tlačítko „Zhasnout sál“ v horní liště pro zobrazení světelného kuželu projekce!"
+        desc: "Stropní projektor BenQ s ostrým Full HD rozlišením, který promítá obraz přes celý sál přímo na 120\" plátno. Vyzkoušej tlačítko „Zhasnout sál“ v horní liště pro kouzelnou vánoční projekci!"
       },
       subwoofer: {
         tag: "Basový základ • Střed dole",
@@ -1958,6 +2210,11 @@
         tag: "2. řada • Sedadla 4, 5, 6",
         title: "Vyvýšený zadní gauč (místa 4–6 zleva doprava)",
         desc: "Třímístný gauč umístěný na dřevěné paletové konstrukci ve druhé řadě pro nerušený výhled přes první řadu. Klikni přímo na sedadlo 4, 5 nebo 6 a vyzkoušej výhled!"
+      },
+      xmasTree: {
+        tag: "🎄 Vánoční výzdoba sálu",
+        title: "Vánoční stromeček a dárky ve mlýně",
+        desc: "Svátečně ozdobený vánoční stromeček se zlatou hvězdou, baňkami a dárky přímo v rohu kinosálu. Zkus zhasnout sál a užij si hřejivou vánoční atmosféru!"
       }
     };
 
@@ -2199,10 +2456,10 @@
         if (vtAutoOrbit) toggleAutoOrbit();
       });
 
-      const hemiLight = new THREE.HemisphereLight(0xffffff, 0x333333, 1.05);
+      const hemiLight = new THREE.HemisphereLight(0xfff6e5, 0x2a2533, 1.05);
       vtScene.add(hemiLight);
 
-      const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.75);
+      const dirLight1 = new THREE.DirectionalLight(0xfff1d6, 0.75);
       dirLight1.position.set(2.5, 4.5, 3.0);
       vtScene.add(dirLight1);
 
@@ -2213,6 +2470,11 @@
       const screenGlowLight = new THREE.PointLight(0xd4af37, 0.0, 6.5);
       screenGlowLight.position.set(-0.25, 1.95, -2.35);
       vtScene.add(screenGlowLight);
+
+      // Teplé vánoční světýlko u stromečku
+      const treeWarmLight = new THREE.PointLight(0xffb84d, 0.95, 3.8);
+      treeWarmLight.position.set(1.42, 1.35, -2.35);
+      vtScene.add(treeWarmLight);
 
       function createMonoMat(hexGray, roughness = 0.85, metalness = 0.05) {
         return new THREE.MeshStandardMaterial({
@@ -2367,6 +2629,110 @@
       addEdgeLines(hopper);
       roomGroup.add(hopper);
 
+      // =====================================================================
+      // 3D VÁNOČNÍ STROMEČEK S DÁRKY A HVĚZDOU V ROHU SÁLU
+      // =====================================================================
+      const xmasTreeGroup = new THREE.Group();
+      xmasTreeGroup.position.set(1.52, 0, -2.52);
+      vtScene.add(xmasTreeGroup);
+
+      // Kmen stromku
+      const treeTrunk = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.06, 0.08, 0.28, 12),
+        new THREE.MeshStandardMaterial({ color: 0x4a2f1d, roughness: 0.9 })
+      );
+      treeTrunk.position.y = 0.14;
+      xmasTreeGroup.add(treeTrunk);
+
+      // Stojánek
+      const treeStand = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.18, 0.22, 0.06, 16),
+        new THREE.MeshStandardMaterial({ color: 0x8b1e32, roughness: 0.6 })
+      );
+      treeStand.position.y = 0.03;
+      xmasTreeGroup.add(treeStand);
+
+      // Jedlové větve (4 patra)
+      const pineMat = new THREE.MeshStandardMaterial({ color: 0x164a32, roughness: 0.8 });
+      const tiers = [
+        { r: 0.48, h: 0.65, y: 0.56 },
+        { r: 0.39, h: 0.58, y: 0.94 },
+        { r: 0.29, h: 0.48, y: 1.28 },
+        { r: 0.19, h: 0.38, y: 1.56 }
+      ];
+      tiers.forEach(t => {
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(t.r, t.h, 16), pineMat);
+        cone.position.y = t.y;
+        cone.userData = { infoKey: 'xmasTree' };
+        xmasTreeGroup.add(cone);
+        clickableMeshes.push(cone);
+      });
+
+      // Zářící vánoční hvězda na špičce
+      const starTop = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.10, 0),
+        new THREE.MeshBasicMaterial({ color: 0xffe885 })
+      );
+      starTop.position.y = 1.82;
+      starTop.userData = { infoKey: 'xmasTree' };
+      xmasTreeGroup.add(starTop);
+      clickableMeshes.push(starTop);
+
+      // Vánoční baňky na stromečku
+      const ornamentColors = [0xffd54f, 0xe0314b, 0xfff3c4, 0xd4af37];
+      const ornamentMeshes = [];
+      for (let i = 0; i < 18; i++) {
+        const level = i / 18;
+        const oy = 0.36 + level * 1.24;
+        const maxR = 0.43 * (1 - level * 0.72);
+        const ang = i * 2.15;
+        const orbMat = new THREE.MeshStandardMaterial({
+          color: ornamentColors[i % ornamentColors.length],
+          emissive: ornamentColors[i % ornamentColors.length],
+          emissiveIntensity: 0.45,
+          roughness: 0.25,
+          metalness: 0.6
+        });
+        const orb = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 12), orbMat);
+        orb.position.set(Math.cos(ang) * maxR, oy, Math.sin(ang) * maxR);
+        xmasTreeGroup.add(orb);
+        ornamentMeshes.push(orb);
+      }
+
+      // Vánoční dárky pod stromečkem
+      const gifts = [
+        { x: -0.22, z: 0.20, w: 0.20, h: 0.16, d: 0.18, color: 0x9e1b32 },
+        { x:  0.18, z: 0.24, w: 0.18, h: 0.13, d: 0.18, color: 0xd4af37 },
+        { x: -0.05, z: 0.32, w: 0.15, h: 0.12, d: 0.15, color: 0x1f6b4c }
+      ];
+      gifts.forEach(gf => {
+        const box = new THREE.Mesh(
+          new THREE.BoxGeometry(gf.w, gf.h, gf.d),
+          new THREE.MeshStandardMaterial({ color: gf.color, roughness: 0.5 })
+        );
+        box.position.set(gf.x, gf.h / 2, gf.z);
+        addEdgeLines(box, 0xfaecc0, 0.55);
+        box.userData = { infoKey: 'xmasTree' };
+        xmasTreeGroup.add(box);
+        clickableMeshes.push(box);
+      });
+
+      // Vánoční světelný řetěz nad promítacím plátnem
+      const screenGarlandBulbs = [];
+      const garlandColors = [0xffe885, 0xff4d6d, 0x52ffb8, 0xffd54f];
+      for (let i = 0; i <= 14; i++) {
+        const frac = i / 14;
+        const gx = -1.58 + frac * 2.66;
+        const gy = 2.75 - Math.sin(frac * Math.PI) * 0.06;
+        const bulbMat = new THREE.MeshBasicMaterial({
+          color: garlandColors[i % garlandColors.length]
+        });
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 10), bulbMat);
+        bulb.position.set(gx, gy, -2.88);
+        vtScene.add(bulb);
+        screenGarlandBulbs.push({ mesh: bulb, phase: i * 0.65 });
+      }
+
       const projGroup = new THREE.Group();
       projGroup.position.set(-0.25, 2.65, 1.85);
       vtScene.add(projGroup);
@@ -2408,12 +2774,14 @@
           dirLight1.intensity = 0.15;
           dirLight2.intensity = 0.10;
           screenGlowLight.intensity = 1.15;
+          treeWarmLight.intensity = 1.45;
           beamConeMat.opacity = 0.065;
         } else {
           hemiLight.intensity = 1.05;
           dirLight1.intensity = 0.75;
           dirLight2.intensity = 0.45;
           screenGlowLight.intensity = 0.0;
+          treeWarmLight.intensity = 0.95;
           beamConeMat.opacity = 0.0;
         }
       };
@@ -2430,7 +2798,7 @@
         createMonoMat(0x2a2a2a, 0.6)
       );
       screenFrame.position.set(-0.25, 1.98, -2.92);
-      addEdgeLines(screenFrame, 0xffffff, 0.4);
+      addEdgeLines(screenFrame, 0xd4af37, 0.55);
       vtScene.add(screenFrame);
 
       const screenPlane = new THREE.Mesh(
@@ -2500,7 +2868,7 @@
           sCtx.fillStyle = '#d4af37';
           sCtx.font = 'bold 24px "Plus Jakarta Sans", sans-serif';
           sCtx.textAlign = 'center';
-          sCtx.fillText('🎬  KINO VE MLÝNĚ ORIGINALS  •  V PRODUKCI', w / 2, 145);
+          sCtx.fillText('🎄  KINO VE MLÝNĚ ORIGINALS  •  V PRODUKCI', w / 2, 145);
 
           const pulse = 1 + 0.025 * Math.sin(t * 2.5);
           sCtx.save();
@@ -3024,7 +3392,8 @@
         { id: 'hs-tesla-left',  pos: new THREE.Vector3(-1.18, 0.95, -2.58) },
         { id: 'hs-tesla-right', pos: new THREE.Vector3( 0.68, 0.95, -2.58) },
         { id: 'hs-couch1',      pos: new THREE.Vector3(-1.25, 0.62, -0.68) },
-        { id: 'hs-couch2',      pos: new THREE.Vector3(-1.25, 0.95,  0.72) }
+        { id: 'hs-couch2',      pos: new THREE.Vector3(-1.25, 0.95,  0.72) },
+        { id: 'hs-xmastree',    pos: new THREE.Vector3( 1.52, 1.92, -2.52) }
       ];
 
       function updateHotspotsPosition() {
@@ -3119,8 +3488,17 @@
       function animate3D(now) {
         requestAnimationFrame(animate3D);
 
+        const tSec = now * 0.001;
         updateCinemaScreenCanvas(now);
         handleKeyboardWalk();
+
+        // Vánoční třpyt stromečku a světýlek nad plátnem
+        starTop.rotation.y = tSec * 1.2;
+        treeWarmLight.intensity = (vtCinemaDarkMode ? 1.4 : 0.9) + Math.sin(tSec * 4.5) * 0.14;
+        screenGarlandBulbs.forEach(b => {
+          const s = 0.85 + 0.35 * Math.sin(tSec * 3.5 + b.phase);
+          b.mesh.scale.set(s, s, s);
+        });
 
         const soundElapsed = (now - vtSoundTestStart) * 0.001;
         if (vtSoundTestStart > 0 && soundElapsed < 2.2) {
