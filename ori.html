@@ -9,27 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050507;
-      --gold: #e5c158;
-      --gold-deep: #b88c28;
-      --text: #f8f8fa;
-      --muted: #a8a8b3;
-      --glass-bg: rgba(255, 255, 255, 0.045);
-      --glass-bg-hover: rgba(255, 255, 255, 0.075);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --glass-highlight: rgba(255, 255, 255, 0.28);
-      --gold-glow: rgba(229, 193, 88, 0.22);
+      --bg: #040406;
+      --gold: #e7c45e;
+      --gold-soft: #f5df98;
+      --gold-deep: #b58924;
+      --text: #f7f7fa;
+      --muted: #9e9eab;
+      --glass: rgba(255, 255, 255, 0.045);
+      --glass-strong: rgba(20, 20, 26, 0.58);
+      --border: rgba(255, 255, 255, 0.12);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -38,283 +29,259 @@
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambientní Liquid Aura na pozadí */
-    .ambient-bg {
+    /* Liquid Aurora pozadí */
+    .aurora {
       position: fixed;
       inset: 0;
       z-index: -2;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 0%, #16130b 0%, #050507 60%);
+      background: radial-gradient(circle at 50% -10%, #1d170b 0%, #040406 58%);
     }
 
-    .orb {
+    .blob {
       position: absolute;
       border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.45;
-      animation: floatOrb 18s ease-in-out infinite alternate;
+      filter: blur(110px);
+      opacity: 0.42;
+      animation: drift 20s ease-in-out infinite alternate;
       will-change: transform;
     }
 
-    .orb-1 {
-      width: 48vw;
-      height: 48vw;
-      max-width: 620px;
-      max-height: 620px;
-      background: radial-gradient(circle, rgba(229, 193, 88, 0.35), transparent 70%);
-      top: -12%;
-      left: -8%;
+    .b1 {
+      width: 55vw; height: 55vw; max-width: 720px; max-height: 720px;
+      background: radial-gradient(circle, rgba(231, 196, 94, 0.34), transparent 70%);
+      top: -18%; left: -12%;
     }
 
-    .orb-2 {
-      width: 42vw;
-      height: 42vw;
-      max-width: 540px;
-      max-height: 540px;
-      background: radial-gradient(circle, rgba(130, 95, 25, 0.28), transparent 70%);
-      bottom: -10%;
-      right: -6%;
-      animation-delay: -6s;
-      animation-duration: 22s;
+    .b2 {
+      width: 48vw; height: 48vw; max-width: 620px; max-height: 620px;
+      background: radial-gradient(circle, rgba(160, 118, 30, 0.28), transparent 70%);
+      bottom: -15%; right: -10%;
+      animation-delay: -7s;
     }
 
-    .orb-3 {
-      width: 30vw;
-      height: 30vw;
-      max-width: 400px;
-      max-height: 400px;
+    .b3 {
+      width: 34vw; height: 34vw; max-width: 440px; max-height: 440px;
       background: radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 70%);
-      top: 42%;
-      left: 55%;
-      animation-delay: -11s;
-      animation-duration: 26s;
+      top: 40%; left: 48%;
+      animation-delay: -12s;
     }
 
-    @keyframes floatOrb {
+    @keyframes drift {
       0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(40px, -30px) scale(1.08); }
-      100% { transform: translate(-30px, 45px) scale(0.95); }
+      50% { transform: translate(50px, -35px) scale(1.08); }
+      100% { transform: translate(-40px, 45px) scale(0.94); }
     }
 
-    /* Jemná filmová textura */
-    .noise {
+    /* Jemné filmové zrno */
+    .grain {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      opacity: 0.035;
+      opacity: 0.03;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
     }
 
-    /* Liquid Glass Header */
-    .nav-wrap {
+    /* Floating Liquid Glass Navbar */
+    .nav-shell {
       position: sticky;
-      top: 16px;
-      z-index: 50;
+      top: 14px;
+      z-index: 40;
       padding: 0 16px;
-      margin-bottom: 36px;
+      margin-bottom: 28px;
     }
 
     header {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 18px 12px 24px;
+      padding: 10px 14px 10px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-radius: 999px;
-      background: rgba(14, 14, 18, 0.55);
+      background: rgba(12, 12, 16, 0.6);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(28px) saturate(160%);
-      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      box-shadow: 0 20px 44px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.28);
+      backdrop-filter: blur(30px) saturate(170%);
+      -webkit-backdrop-filter: blur(30px) saturate(170%);
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
+      text-decoration: none;
+      color: var(--text);
       font-family: "Cinzel", serif;
       font-weight: 700;
-      font-size: 1.02rem;
-      letter-spacing: 0.14em;
-      color: var(--text);
-      text-decoration: none;
+      font-size: 0.96rem;
+      letter-spacing: 0.16em;
     }
 
     .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+      width: 8px; height: 8px; border-radius: 50%;
       background: var(--gold);
-      box-shadow: 0 0 12px var(--gold);
+      box-shadow: 0 0 14px var(--gold);
     }
 
-    .glass-btn {
+    /* Tlačítka Liquid Glass */
+    .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 10px 20px;
+      padding: 11px 22px;
       border-radius: 999px;
+      font-family: inherit;
       font-size: 0.9rem;
       font-weight: 600;
       text-decoration: none;
-      color: var(--text);
       cursor: pointer;
+      color: var(--text);
       border: 1px solid rgba(255, 255, 255, 0.18);
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.35),
-        0 8px 20px rgba(0, 0, 0, 0.25);
+      background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 10px 24px rgba(0,0,0,0.28);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
     }
 
-    .glass-btn:hover {
+    .btn:hover {
       transform: translateY(-2px);
-      background: linear-gradient(135deg, rgba(229, 193, 88, 0.24), rgba(255, 255, 255, 0.08));
-      border-color: rgba(229, 193, 88, 0.5);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.45),
-        0 12px 28px rgba(229, 193, 88, 0.16);
+      border-color: rgba(231, 196, 94, 0.5);
+      background: linear-gradient(145deg, rgba(231,196,94,0.22), rgba(255,255,255,0.08));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 14px 30px rgba(231,196,94,0.15);
     }
+
+    .btn-sm { padding: 8px 16px; font-size: 0.84rem; }
 
     .btn-gold {
-      background: linear-gradient(135deg, #f3d678 0%, #d4af37 55%, #b88c28 100%);
-      color: #0b0905;
-      border: 1px solid rgba(255, 240, 180, 0.65);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.7),
-        0 12px 32px rgba(212, 175, 55, 0.32);
+      background: linear-gradient(135deg, #f6de91 0%, #d8b23c 55%, #b58924 100%);
+      color: #0b0804;
+      border: 1px solid rgba(255, 245, 200, 0.72);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.8), 0 14px 34px rgba(216,178,60,0.36);
     }
 
     .btn-gold:hover {
-      background: linear-gradient(135deg, #ffe28c 0%, #e5c158 55%, #c79a30 100%);
-      border-color: rgba(255, 245, 200, 0.9);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.85),
-        0 16px 38px rgba(212, 175, 55, 0.46);
+      background: linear-gradient(135deg, #ffea9f 0%, #e5c158 55%, #c6982e 100%);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.9), 0 18px 40px rgba(216,178,60,0.5);
     }
 
-    .container {
+    .wrap {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 16px 80px;
+      padding: 0 16px 72px;
     }
 
-    /* Hero Spotlight */
-    .hero {
+    /* Hlavní filmový panel */
+    .showcase {
       position: relative;
-      border-radius: 32px;
+      border-radius: 34px;
       padding: 36px;
-      margin-bottom: 44px;
+      margin-bottom: 28px;
       overflow: hidden;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow:
-        0 30px 80px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.3);
-      backdrop-filter: blur(32px) saturate(150%);
-      -webkit-backdrop-filter: blur(32px) saturate(150%);
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 36px;
-      align-items: center;
-      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      background: linear-gradient(155deg, rgba(255,255,255,0.075) 0%, rgba(255,255,255,0.02) 100%);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 36px 90px rgba(0,0,0,0.62), inset 0 1px 0 rgba(255,255,255,0.34);
+      backdrop-filter: blur(36px) saturate(160%);
+      -webkit-backdrop-filter: blur(36px) saturate(160%);
+      animation: rise 0.85s cubic-bezier(0.22,1,0.36,1) both;
     }
 
-    /* Odlesk skla při najetí */
-    .hero::before,
-    .movie-card::before {
+    .showcase::before,
+    .glass-card::before {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
       padding: 1px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.32), transparent 35%, rgba(229, 193, 88, 0.25) 100%);
+      background: linear-gradient(135deg, rgba(255,255,255,0.35), transparent 36%, rgba(231,196,94,0.28) 100%);
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       pointer-events: none;
     }
 
-    .kicker {
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.75rem;
+      gap: 7px;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold);
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(229, 193, 88, 0.1);
-      border: 1px solid rgba(229, 193, 88, 0.28);
+      background: rgba(231,196,94,0.1);
+      border: 1px solid rgba(231,196,94,0.28);
       margin-bottom: 18px;
     }
 
-    .hero h1 {
+    h1 {
       font-family: "Cinzel", serif;
-      font-size: clamp(2.3rem, 4.5vw, 3.6rem);
-      line-height: 1.06;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      line-height: 1.02;
       letter-spacing: 0.04em;
       margin-bottom: 14px;
-      background: linear-gradient(180deg, #ffffff 0%, #dcdce4 70%, #b49b56 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #e4e4ec 65%, #c9ab56 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .meta-row {
+    .meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 18px;
+      font-size: 0.84rem;
       color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 500;
     }
 
-    .meta-pill {
+    .meta span {
       padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
     }
 
-    .hero-desc {
-      color: #d4d4dc;
+    .synopsis {
+      color: #d7d7df;
       font-size: 1rem;
-      line-height: 1.65;
+      line-height: 1.66;
       margin-bottom: 26px;
-      max-width: 52ch;
+      max-width: 46ch;
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
-    /* Přehrávač v Hero */
-    .player-shell {
+    /* Přehrávač */
+    .cinema-frame {
       position: relative;
-      border-radius: 22px;
+      border-radius: 24px;
       overflow: hidden;
       aspect-ratio: 16 / 9;
       background: #000;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.7),
-        0 0 40px rgba(229, 193, 88, 0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.75), 0 0 46px rgba(231,196,94,0.12);
     }
 
-    .player-shell iframe {
+    .cinema-frame iframe {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -322,143 +289,96 @@
       border: 0;
     }
 
-    /* Sekce knihovny */
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 24px;
-      padding: 0 4px;
-    }
-
-    .section-head h2 {
-      font-family: "Cinzel", serif;
-      font-size: 1.5rem;
-      letter-spacing: 0.06em;
-    }
-
-    .section-head span {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .grid {
+    /* Spodní Bento Grid */
+    .bento {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 24px;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: 20px;
     }
 
-    .movie-card {
+    .glass-card {
       position: relative;
       border-radius: 26px;
-      overflow: hidden;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.015));
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      padding: 24px;
+      background: linear-gradient(155deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
+      border: 1px solid rgba(255,255,255,0.11);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.22);
       backdrop-filter: blur(26px) saturate(150%);
       -webkit-backdrop-filter: blur(26px) saturate(150%);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background 0.35s ease;
-      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: rise 0.85s cubic-bezier(0.22,1,0.36,1) both;
+      transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), background 0.3s ease;
     }
 
-    .movie-card:nth-child(2) { animation-delay: 0.12s; }
-    .movie-card:nth-child(3) { animation-delay: 0.22s; }
+    .glass-card:nth-child(2) { animation-delay: 0.1s; }
+    .glass-card:nth-child(3) { animation-delay: 0.18s; }
 
-    .movie-card:hover {
-      transform: translateY(-6px) scale(1.01);
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.095), rgba(229, 193, 88, 0.03));
-      box-shadow:
-        0 30px 70px rgba(0, 0, 0, 0.6),
-        0 0 36px rgba(229, 193, 88, 0.14);
+    .glass-card:hover {
+      transform: translateY(-4px);
+      background: linear-gradient(155deg, rgba(255,255,255,0.085), rgba(231,196,94,0.03));
     }
 
-    .card-video {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      overflow: hidden;
-    }
-
-    .card-video iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .card-body {
-      padding: 22px 24px 26px;
-    }
-
-    .card-badge {
-      display: inline-block;
+    .card-kicker {
       font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 10px;
     }
 
-    .card-body h3 {
-      font-size: 1.32rem;
-      font-weight: 700;
+    .glass-card h3 {
+      font-size: 1.18rem;
       margin-bottom: 8px;
       letter-spacing: -0.01em;
     }
 
-    .card-body p {
+    .glass-card p {
       color: var(--muted);
-      font-size: 0.93rem;
-      line-height: 1.58;
+      font-size: 0.9rem;
+      line-height: 1.55;
       margin-bottom: 18px;
     }
 
-    .chapters {
+    /* Kapitoly jako interaktivní tlačítka */
+    .chapter-list {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 8px;
     }
 
-    .chip {
-      font-size: 0.78rem;
-      color: #e4e4ec;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    /* Karta pro budoucí film */
-    .coming-soon {
+    .chapter-btn {
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
-      text-align: center;
-      padding: 40px 28px;
-      min-height: 100%;
-      background: linear-gradient(155deg, rgba(229, 193, 88, 0.05), rgba(255, 255, 255, 0.015));
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s ease;
     }
 
-    .plus-orb {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 1.8rem;
+    .chapter-btn:hover {
+      background: rgba(231,196,94,0.14);
+      border-color: rgba(231,196,94,0.4);
+      transform: translateX(3px);
+    }
+
+    .chapter-time {
       color: var(--gold);
-      margin-bottom: 18px;
-      background: rgba(229, 193, 88, 0.1);
-      border: 1px solid rgba(229, 193, 88, 0.35);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 28px rgba(229, 193, 88, 0.15);
+      font-weight: 700;
+      font-size: 0.82rem;
     }
 
-    /* Lightbox Modal */
+    /* Modal */
     .modal {
       position: fixed;
       inset: 0;
@@ -467,207 +387,169 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(5, 5, 7, 0.78);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      opacity: 0;
-      transition: opacity 0.25s ease;
+      background: rgba(4,4,6,0.82);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
     }
 
-    .modal.active {
-      display: flex;
-      opacity: 1;
-    }
+    .modal.active { display: flex; }
 
-    .modal-inner {
+    .modal-box {
       width: 100%;
-      max-width: 980px;
-      border-radius: 26px;
+      max-width: 960px;
+      border-radius: 28px;
       padding: 14px;
-      background: rgba(20, 20, 26, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-      position: relative;
+      background: rgba(18,18,24,0.75);
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 40px 100px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.3);
     }
 
-    .modal-top {
+    .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 10px 14px;
+      padding: 6px 10px 12px;
     }
 
     .modal-title {
       font-family: "Cinzel", serif;
-      font-size: 1.05rem;
-      letter-spacing: 0.08em;
       color: var(--gold);
+      letter-spacing: 0.08em;
+      font-size: 1rem;
     }
 
     .close-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px; height: 34px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
       color: var(--text);
-      font-size: 1.2rem;
+      font-size: 1.25rem;
+      line-height: 1;
       cursor: pointer;
-      transition: 0.2s ease;
     }
 
-    .close-btn:hover {
-      background: rgba(229, 193, 88, 0.25);
-      border-color: var(--gold);
-    }
+    .close-btn:hover { background: rgba(231,196,94,0.25); border-color: var(--gold); }
 
     footer {
       text-align: center;
       color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 56px;
-      opacity: 0.75;
+      font-size: 0.82rem;
+      margin-top: 44px;
+      opacity: 0.7;
     }
 
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(22px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    @media (max-width: 860px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 24px;
-        gap: 24px;
-      }
-      header {
-        padding: 10px 12px 10px 18px;
-      }
-      .brand {
-        font-size: 0.9rem;
-      }
-      .glass-btn {
-        padding: 8px 16px;
-        font-size: 0.84rem;
-      }
+    @media (max-width: 920px) {
+      .showcase-grid { grid-template-columns: 1fr; gap: 26px; }
+      .bento { grid-template-columns: 1fr; }
+      .showcase { padding: 24px; border-radius: 26px; }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-bg">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+  <div class="aurora">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
   </div>
-  <div class="noise"></div>
+  <div class="grain"></div>
 
-  <div class="nav-wrap">
+  <div class="nav-shell">
     <header>
       <a href="index.html" class="brand">
         <span class="brand-dot"></span>
         <span>KVM ORIGINALS</span>
       </a>
-      <a href="index.html" class="glass-btn">← Zpět do kina</a>
+      <a href="index.html" class="btn btn-sm">← Zpět do kina</a>
     </header>
   </div>
 
-  <main class="container">
-    <!-- HLAVNÍ FILM -->
-    <section class="hero">
-      <div>
-        <div class="kicker">★ Exkluzivní premiéra</div>
-        <h1>Mlynář</h1>
-        <div class="meta-row">
-          <span class="meta-pill">4K UHD</span>
-          <span class="meta-pill">~ 10 min</span>
-          <span class="meta-pill">27. 12. 2026</span>
-        </div>
-        <p class="hero-desc">
-          Jakub miluje klid ve svém mlýně. Jakmile ale odjede jeho žena, arogantní Vagen chce pozemek pro továrnu a rozjede nebezpečnou hru. Včetně závěrečných titulků a nepovedených záběrů.
-        </p>
-        <div class="actions">
-          <button class="glass-btn btn-gold" onclick="openPlayer('a1PxXz6ToXU', 'Mlynář – Celý film (4K UHD)')">
-            ▶ Přehrát ve velkém
-          </button>
-          <a href="https://forms.gle/J2rSZgKKGttEHTui6" target="_blank" rel="noopener" class="glass-btn">
-            Ohodnotit film
-          </a>
-        </div>
-      </div>
-
-      <div class="player-shell">
-        <iframe
-          src="https://www.youtube.com/embed/a1PxXz6ToXU?rel=0&modestbranding=1"
-          title="Mlynář – celý film"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-    </section>
-
-    <!-- KOLEKCE -->
-    <div class="section-head">
-      <h2>Kolekce Originals</h2>
-      <span>Autorská tvorba ze mlýna</span>
-    </div>
-
-    <section class="grid">
-      <!-- Celý film karta -->
-      <article class="movie-card">
-        <div class="card-video">
-          <iframe
-            src="https://www.youtube.com/embed/a1PxXz6ToXU?rel=0&modestbranding=1"
-            title="Mlynář - celý film"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <div class="card-body">
-          <span class="card-badge">Celý film • 4K</span>
-          <h3>Mlynář</h3>
-          <p>Kompletní verze snímku z premiéry v Kině ve mlýně. Pro nejlepší zážitek si v přehrávači zapněte 4K kvalitu.</p>
-          <div class="chapters">
-            <span class="chip">0:00 Film</span>
-            <span class="chip">8:26 Titulky</span>
-            <span class="chip">9:43 Nepovedené</span>
+  <main class="wrap">
+    <!-- HLAVNÍ A JEDINÝ MLYNÁŘ -->
+    <section class="showcase">
+      <div class="showcase-grid">
+        <div>
+          <div class="badge">★ Premiéra 2026</div>
+          <h1>Mlynář</h1>
+          <div class="meta">
+            <span>4K UHD</span>
+            <span>~ 10 min</span>
+            <span>27. 12. 2026</span>
           </div>
-        </div>
-      </article>
-
-      <!-- Trailer karta -->
-      <article class="movie-card">
-        <div class="card-video">
-          <iframe
-            src="https://www.youtube.com/embed/ehJhD1JFDjM?rel=0&modestbranding=1"
-            title="Mlynář - oficiální trailer"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <div class="card-body">
-          <span class="card-badge">Oficiální upoutávka</span>
-          <h3>Mlynář – Trailer</h3>
-          <p>Oficiální trailer, který odstartoval premiéru prvního filmu z produkce Kino ve Mlýně Originals.</p>
+          <p class="synopsis">
+            Jakub miluje klid ve svém mlýně. Jakmile ale odjede jeho žena, arogantní Vagen chce pozemek pro továrnu a rozjede nebezpečnou hru.
+          </p>
           <div class="actions">
-            <button class="glass-btn" onclick="openPlayer('ehJhD1JFDjM', 'Mlynář – Oficiální trailer')">
-              ▶ Otevřít v kině
+            <button class="btn btn-gold" onclick="openModal('a1PxXz6ToXU', 'Mlynář – Celý film (4K UHD)')">
+              ▶ Přehrát ve velkém
+            </button>
+            <button class="btn" onclick="openModal('ehJhD1JFDjM', 'Mlynář – Oficiální trailer')">
+              Trailer
             </button>
           </div>
         </div>
+
+        <div class="cinema-frame">
+          <iframe
+            id="mainPlayer"
+            src="https://www.youtube.com/embed/a1PxXz6ToXU?rel=0&modestbranding=1"
+            title="Mlynář – celý film"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ČISTÉ BENTO KARTY (BEZ DUPLICIT) -->
+    <section class="bento">
+      <article class="glass-card">
+        <div>
+          <div class="card-kicker">Kapitoly</div>
+          <h3>Přeskočit na scénu</h3>
+          <p>Kliknutím spustíš film přesně v daném čase.</p>
+        </div>
+        <div class="chapter-list">
+          <button class="chapter-btn" onclick="jumpTo(0)">
+            <span>Celý film</span>
+            <span class="chapter-time">0:00</span>
+          </button>
+          <button class="chapter-btn" onclick="jumpTo(506)">
+            <span>Závěrečné titulky</span>
+            <span class="chapter-time">8:26</span>
+          </button>
+          <button class="chapter-btn" onclick="jumpTo(583)">
+            <span>Nepovedené záběry</span>
+            <span class="chapter-time">9:43</span>
+          </button>
+        </div>
       </article>
 
-      <!-- Připravuje se -->
-      <article class="movie-card coming-soon">
-        <div class="plus-orb">+</div>
-        <span class="card-badge">Již brzy</span>
-        <h3>Další premiéra</h3>
-        <p style="max-width: 28ch;">Pracujeme na dalších příbězích z produkce KVM Originals. Sledujte KinoID pro přednostní informace.</p>
+      <article class="glass-card">
+        <div>
+          <div class="card-kicker">Zpětná vazba</div>
+          <h3>Jak se ti film líbil?</h3>
+          <p>Napiš mi krátké hodnocení a pomoz mi posouvat další tvorbu z mlýna ještě dál.</p>
+        </div>
+        <a href="https://forms.gle/J2rSZgKKGttEHTui6" target="_blank" rel="noopener" class="btn">
+          Ohodnotit film
+        </a>
+      </article>
+
+      <article class="glass-card">
+        <div>
+          <div class="card-kicker">Připravujeme</div>
+          <h3>Další Originals</h3>
+          <p>Nový příběh z produkce Kina ve mlýně je už v plánu. Členové KinoID se o něm dozví první.</p>
+        </div>
+        <a href="index.html#kinoid" class="btn">
+          KinoID
+        </a>
       </article>
     </section>
 
@@ -676,14 +558,14 @@
     </footer>
   </main>
 
-  <!-- Liquid Glass Přehrávací Modal -->
-  <div class="modal" id="videoModal" onclick="closeModal(event)">
-    <div class="modal-inner" onclick="event.stopPropagation()">
-      <div class="modal-top">
+  <!-- Skleněný modal pro film i schovaný trailer -->
+  <div class="modal" id="videoModal" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-head">
         <span class="modal-title" id="modalTitle">Přehrávání</span>
         <button class="close-btn" onclick="closeModal()">&times;</button>
       </div>
-      <div class="player-shell">
+      <div class="cinema-frame">
         <iframe id="modalFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
       </div>
     </div>
@@ -691,26 +573,30 @@
 
   <script>
     const modal = document.getElementById('videoModal');
-    const frame = document.getElementById('modalFrame');
-    const titleEl = document.getElementById('modalTitle');
+    const modalFrame = document.getElementById('modalFrame');
+    const modalTitle = document.getElementById('modalTitle');
+    const mainPlayer = document.getElementById('mainPlayer');
 
-    function openPlayer(videoId, title) {
-      titleEl.textContent = title;
-      frame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
+    function openModal(id, title) {
+      modalTitle.textContent = title;
+      modalFrame.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
       modal.classList.add('active');
       document.body.style.overflow = 'hidden';
     }
 
     function closeModal() {
       modal.classList.remove('active');
-      frame.src = '';
+      modalFrame.src = '';
       document.body.style.overflow = '';
     }
 
+    function jumpTo(seconds) {
+      mainPlayer.src = `https://www.youtube.com/embed/a1PxXz6ToXU?start=${seconds}&autoplay=1&rel=0&modestbranding=1`;
+      mainPlayer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('active')) {
-        closeModal();
-      }
+      if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
     });
   </script>
 </body>
