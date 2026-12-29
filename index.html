@@ -1792,28 +1792,111 @@
     #jarvin-button:hover { transform: scale(1.08); box-shadow: 0 15px 35px rgba(212, 175, 55, 0.5); }
     #jarvin-button:active { transform: scale(0.93); }
 
+    /* =========================================================================
+       VISION AI OKNO + DYNAMICKÉ STAVOVÉ PODSVÍCENÍ (AURA SYNC)
+       ========================================================================= */
     #jarvin-window {
+      --aura-border: rgba(37, 99, 235, 0.72);
+      --aura-glow: rgba(37, 99, 235, 0.38);
+      --aura-glow-soft: rgba(59, 130, 246, 0.16);
+      --aura-accent: #60a5fa;
+      --aura-bar: linear-gradient(90deg, rgba(29, 78, 216, 0.9), rgba(59, 130, 246, 0.95), rgba(37, 99, 235, 0.9));
+
       display: none; position: fixed;
       bottom: calc(82px + env(safe-area-inset-bottom));
       right: 18px; width: calc(100% - 36px); max-width: 390px;
       background: rgba(13, 13, 19, 0.92);
       backdrop-filter: blur(30px) saturate(170%); -webkit-backdrop-filter: blur(30px) saturate(170%);
-      border-radius: 24px; border: 1px solid var(--border-gold);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), var(--glass-specular);
+      border-radius: 24px; border: 1px solid var(--aura-border);
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.9),
+        0 0 28px var(--aura-glow),
+        0 0 56px var(--aura-glow-soft),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
       padding: 18px; z-index: 1001;
+      transition: border-color 0.45s ease, box-shadow 0.45s ease;
     }
     @media (min-width: 768px) { #jarvin-window { bottom: 98px; right: 24px; padding: 22px; } }
     #jarvin-window.active { display: block; animation: slideUp 0.38s var(--spring-ease); }
     @keyframes slideUp { from { opacity: 0; transform: translateY(20px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
+    #jarvin-window::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 25px;
+      pointer-events: none;
+      opacity: 0.72;
+      background: radial-gradient(circle at 50% 100%, var(--aura-glow-soft) 0%, transparent 68%);
+      transition: background 0.45s ease, opacity 0.45s ease;
+      z-index: -1;
+    }
+
+    /* Aura Sync: blue (klid / čekání) */
+    #jarvin-window[data-aura="blue"] {
+      --aura-border: rgba(37, 99, 235, 0.78);
+      --aura-glow: rgba(37, 99, 235, 0.42);
+      --aura-glow-soft: rgba(59, 130, 246, 0.18);
+      --aura-accent: #60a5fa;
+      --aura-bar: linear-gradient(90deg, rgba(29, 78, 216, 0.85), rgba(96, 165, 250, 0.95), rgba(37, 99, 235, 0.85));
+    }
+
+    /* Aura Sync: purple (přemýšlení / analýza) */
+    #jarvin-window[data-aura="purple"] {
+      --aura-border: rgba(217, 70, 239, 0.85);
+      --aura-glow: rgba(168, 85, 247, 0.48);
+      --aura-glow-soft: rgba(236, 72, 153, 0.24);
+      --aura-accent: #f0abfc;
+      --aura-bar: linear-gradient(90deg, rgba(126, 34, 206, 0.95), rgba(236, 72, 153, 0.95), rgba(168, 85, 247, 0.95));
+      animation: slideUp 0.38s var(--spring-ease), auraPulsePurple 2.1s infinite ease-in-out;
+    }
+    @keyframes auraPulsePurple {
+      0%, 100% {
+        box-shadow:
+          0 25px 60px rgba(0, 0, 0, 0.9),
+          0 0 28px rgba(168, 85, 247, 0.48),
+          0 0 58px rgba(236, 72, 153, 0.24),
+          inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      }
+      50% {
+        box-shadow:
+          0 25px 60px rgba(0, 0, 0, 0.9),
+          0 0 38px rgba(236, 72, 153, 0.62),
+          0 0 74px rgba(168, 85, 247, 0.36),
+          inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      }
+    }
+
+    /* Aura Sync: gold (rezervace / QR / KVM Originals / Mlynář) */
+    #jarvin-window[data-aura="gold"] {
+      --aura-border: rgba(212, 175, 55, 0.9);
+      --aura-glow: rgba(212, 175, 55, 0.46);
+      --aura-glow-soft: rgba(246, 226, 156, 0.22);
+      --aura-accent: var(--gold-light);
+      --aura-bar: linear-gradient(90deg, rgba(156, 124, 28, 0.9), rgba(246, 226, 156, 0.98), rgba(212, 175, 55, 0.92));
+    }
+
     .vision-header {
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 14px; padding-bottom: 10px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+    }
+    .vision-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1.5px;
+      background: var(--aura-bar);
+      box-shadow: 0 0 12px var(--aura-glow);
+      transition: background 0.45s ease, box-shadow 0.45s ease;
     }
     .vision-header h3 {
-      color: var(--gold-light); font-size: 1.05rem; font-weight: 800;
+      color: var(--aura-accent); font-size: 1.05rem; font-weight: 800;
       display: flex; align-items: center; gap: 8px;
+      transition: color 0.45s ease;
     }
     .vision-close {
       background: none; border: none; color: #888; font-size: 1.4rem; cursor: pointer; line-height: 1;
@@ -1825,17 +1908,18 @@
     .user { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--bg-void); align-self: flex-end; font-weight: 600; border-bottom-right-radius: 4px; }
     .jarvin { background: rgba(255, 255, 255, 0.06); color: #f4f4f6; align-self: flex-start; border: 1px solid rgba(255, 255, 255, 0.08); border-bottom-left-radius: 4px; }
 
-    .chat-input-row { display: flex; gap: 8px; }
+    .chat-input-row { display: flex; gap: 8px; position: relative; }
     .chat-input-row input {
       width: 100%; margin-bottom: 0; padding: 12px 14px; border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 0 14px var(--aura-glow-soft);
       background: rgba(5, 5, 8, 0.85); color: #fff; font-family: var(--font-sans);
-      font-size: 16px; -webkit-appearance: none; transition: all 0.25s ease;
+      font-size: 16px; -webkit-appearance: none; transition: all 0.35s ease;
     }
     .chat-input-row input::placeholder { color: var(--text-muted); }
     .chat-input-row input:focus {
-      outline: none; border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+      outline: none; border-color: var(--aura-border);
+      box-shadow: 0 0 0 3px var(--aura-glow-soft), 0 0 18px var(--aura-glow);
       background: rgba(8, 8, 12, 0.96);
     }
     .chat-input-row button {
@@ -2578,7 +2662,7 @@
     <svg class="sf-icon sf-icon-lg" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
   </button>
 
-  <div id="jarvin-window">
+  <div id="jarvin-window" data-aura="blue">
     <div class="vision-header">
       <h3>
         <svg class="sf-icon" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
@@ -3029,6 +3113,22 @@
     var googleSkriptUrl = "https://script.google.com/macros/s/AKfycbz3hs9fs-gMTxSVP_25r67Klisga4Puulh1FNX-8SRrhoT350o5hkp-pXWkjPwn72kzpw/exec";
     var visionProbuzeno = false;
 
+    function setVisionAura(stav) {
+      const okno = document.getElementById("jarvin-window");
+      if (!okno) return;
+      const povolene = ["blue", "purple", "gold"];
+      okno.setAttribute("data-aura", povolene.includes(stav) ? stav : "blue");
+    }
+
+    function detekujVisionAuru(text) {
+      const normalizovany = (text || "").toLowerCase();
+      const goldKlicovaSlova = [
+        "rezervac", "rezervovat", "qr", "kvm originals", "originals",
+        "mlynář", "mlynar", "sedadlo", "vstupenk"
+      ];
+      return goldKlicovaSlova.some(slovo => normalizovany.includes(slovo)) ? "gold" : "blue";
+    }
+
     function probuditVisionAI() {
       if (visionProbuzeno) return;
       visionProbuzeno = true;
@@ -3044,6 +3144,7 @@
       const okno = document.getElementById("jarvin-window");
       okno.classList.toggle("active");
       if (okno.classList.contains("active")) {
+        if (!aiOdpovida) setVisionAura("blue");
         probuditVisionAI();
       }
     }
@@ -3068,6 +3169,7 @@
       if (!dotaz || aiOdpovida) return;
 
       aiOdpovida = true;
+      setVisionAura("purple");
       pridejBublinu(dotaz, "user");
       input.value = "";
       const odpoved = pridejBublinu("Přemýšlím...", "jarvin");
@@ -3092,7 +3194,9 @@
         }
       })
       .then(data => {
-        odpoved.textContent = data.odpoved || "Omlouvám se, odpověď se nepodařilo získat.";
+        const textOdpovedi = data.odpoved || "Omlouvám se, odpověď se nepodařilo získat.";
+        odpoved.textContent = textOdpovedi;
+        setVisionAura(data.aura || detekujVisionAuru(dotaz + " " + textOdpovedi));
       })
       .catch(err => {
         clearTimeout(timeoutId);
@@ -3101,6 +3205,7 @@
         } else {
           odpoved.textContent = "Chyba při spojení se serverem. Zkus to prosím za chvilku.";
         }
+        setVisionAura("blue");
         console.error(err);
       })
       .finally(() => {
