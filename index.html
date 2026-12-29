@@ -1793,97 +1793,142 @@
     #jarvin-button:active { transform: scale(0.93); }
 
     /* =========================================================================
-       VISION AI OKNO + DYNAMICKÉ STAVOVÉ PODSVÍCENÍ (AURA SYNC)
+       VISION AI OKNO + GEMINI HALFTONE STAR AURA & STAVOVÉ PODSVÍCENÍ
        ========================================================================= */
     #jarvin-window {
-      --aura-border: rgba(37, 99, 235, 0.72);
-      --aura-glow: rgba(37, 99, 235, 0.38);
-      --aura-glow-soft: rgba(59, 130, 246, 0.16);
-      --aura-accent: #60a5fa;
-      --aura-bar: linear-gradient(90deg, rgba(29, 78, 216, 0.9), rgba(59, 130, 246, 0.95), rgba(37, 99, 235, 0.9));
+      --aura-border: rgba(168, 85, 247, 0.62);
+      --aura-glow: rgba(168, 85, 247, 0.44);
+      --aura-glow-soft: rgba(236, 72, 153, 0.28);
+      --aura-accent: #e879f9;
+      --aura-bar: linear-gradient(90deg, rgba(59, 130, 246, 0.9), rgba(192, 38, 211, 0.98), rgba(236, 72, 153, 0.95));
 
       display: none; position: fixed;
       bottom: calc(82px + env(safe-area-inset-bottom));
-      right: 18px; width: calc(100% - 36px); max-width: 400px;
-      background: linear-gradient(165deg, rgba(16, 17, 26, 0.94), rgba(9, 10, 16, 0.97));
-      backdrop-filter: blur(32px) saturate(180%); -webkit-backdrop-filter: blur(32px) saturate(180%);
+      right: 18px; width: calc(100% - 36px); max-width: 390px;
+      background:
+        radial-gradient(ellipse 92% 58% at 50% 94%, rgba(217, 70, 239, 0.28) 0%, rgba(126, 34, 206, 0.22) 38%, rgba(30, 27, 75, 0.14) 68%, transparent 100%),
+        linear-gradient(180deg, rgba(13, 12, 20, 0.94) 0%, rgba(16, 11, 26, 0.95) 65%, rgba(20, 12, 32, 0.96) 100%);
+      backdrop-filter: blur(34px) saturate(185%); -webkit-backdrop-filter: blur(34px) saturate(185%);
       border-radius: 26px; border: 1px solid var(--aura-border);
       box-shadow:
         0 28px 65px rgba(0, 0, 0, 0.92),
-        0 0 28px var(--aura-glow),
-        0 0 58px var(--aura-glow-soft),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      padding: 0; overflow: hidden; z-index: 1001;
+        0 0 32px var(--aura-glow),
+        0 0 64px var(--aura-glow-soft),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      padding: 18px; z-index: 1001;
+      overflow: hidden;
       transition: border-color 0.45s ease, box-shadow 0.45s ease;
     }
-    @media (min-width: 768px) { #jarvin-window { bottom: 98px; right: 24px; } }
+    @media (min-width: 768px) { #jarvin-window { bottom: 98px; right: 24px; padding: 22px; } }
     #jarvin-window.active { display: block; animation: slideUp 0.38s var(--spring-ease); }
     @keyframes slideUp { from { opacity: 0; transform: translateY(20px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
+    /* Hvězdičková halftone aura uvnitř okna (Gemini styl) */
     #jarvin-window::before {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: 26px;
       pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23f472b6'/%3E%3Cstop offset='50%25' stop-color='%23d946ef'/%3E%3Cstop offset='100%25' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M8 1.5 Q8 8 14.5 8 Q8 8 8 14.5 Q8 8 1.5 8 Q8 8 8 1.5 Z' fill='url(%23g)'/%3E%3C/svg%3E");
+      background-size: 14px 14px;
+      background-position: center bottom;
+      -webkit-mask-image: radial-gradient(ellipse 84% 58% at 50% 88%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.65) 38%, rgba(0, 0, 0, 0.16) 72%, transparent 96%);
+      mask-image: radial-gradient(ellipse 84% 58% at 50% 88%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.65) 38%, rgba(0, 0, 0, 0.16) 72%, transparent 96%);
       opacity: 0.72;
+      animation: geminiStarBreath 5.5s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    /* Jemná barevná záře přímo u dna okna (pod vstupním polem) */
+    #jarvin-window::after {
+      content: "";
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: -26px;
+      height: 110px;
+      pointer-events: none;
       background:
-        radial-gradient(circle at 12% 0%, var(--aura-glow-soft) 0%, transparent 50%),
-        radial-gradient(circle at 88% 100%, var(--aura-glow-soft) 0%, transparent 58%);
+        radial-gradient(ellipse 65% 75% at 50% 70%, rgba(236, 72, 153, 0.42) 0%, rgba(168, 85, 247, 0.34) 45%, rgba(59, 130, 246, 0.18) 72%, transparent 100%);
+      filter: blur(22px);
+      opacity: 0.85;
       transition: background 0.45s ease, opacity 0.45s ease;
       z-index: 0;
     }
 
-    /* Aura Sync: blue (klid / čekání) */
+    @keyframes geminiStarBreath {
+      0% { opacity: 0.58; transform: scale(0.98) translateY(3px); }
+      100% { opacity: 0.88; transform: scale(1.03) translateY(-2px); }
+    }
+
+    /* Obsah okna vždy nad aurou */
+    #jarvin-window .vision-header,
+    #jarvin-window #chat-log,
+    #jarvin-window .chat-input-row {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Aura Sync: blue (klid / čekání – zachovává Gemini fialovo-růžovo-modrý glow) */
     #jarvin-window[data-aura="blue"] {
-      --aura-border: rgba(37, 99, 235, 0.78);
-      --aura-glow: rgba(37, 99, 235, 0.42);
-      --aura-glow-soft: rgba(59, 130, 246, 0.18);
-      --aura-accent: #60a5fa;
-      --aura-bar: linear-gradient(90deg, rgba(29, 78, 216, 0.85), rgba(96, 165, 250, 0.95), rgba(37, 99, 235, 0.85));
+      --aura-border: rgba(168, 85, 247, 0.62);
+      --aura-glow: rgba(168, 85, 247, 0.42);
+      --aura-glow-soft: rgba(59, 130, 246, 0.24);
+      --aura-accent: #e879f9;
+      --aura-bar: linear-gradient(90deg, rgba(59, 130, 246, 0.92), rgba(192, 38, 211, 0.96), rgba(236, 72, 153, 0.92));
     }
 
     /* Aura Sync: purple (přemýšlení / analýza) */
     #jarvin-window[data-aura="purple"] {
-      --aura-border: rgba(217, 70, 239, 0.85);
-      --aura-glow: rgba(168, 85, 247, 0.48);
-      --aura-glow-soft: rgba(236, 72, 153, 0.24);
-      --aura-accent: #f0abfc;
-      --aura-bar: linear-gradient(90deg, rgba(126, 34, 206, 0.95), rgba(236, 72, 153, 0.95), rgba(168, 85, 247, 0.95));
-      animation: slideUp 0.38s var(--spring-ease), auraPulsePurple 2.1s infinite ease-in-out;
+      --aura-border: rgba(232, 121, 249, 0.9);
+      --aura-glow: rgba(192, 38, 211, 0.58);
+      --aura-glow-soft: rgba(236, 72, 153, 0.34);
+      --aura-accent: #f5d0fe;
+      --aura-bar: linear-gradient(90deg, rgba(126, 34, 206, 0.98), rgba(236, 72, 153, 1), rgba(96, 165, 250, 0.98));
+      animation: slideUp 0.38s var(--spring-ease), auraPulsePurple 1.9s infinite ease-in-out;
+    }
+    #jarvin-window[data-aura="purple"]::before {
+      opacity: 0.96;
+      animation: geminiStarBreath 1.8s ease-in-out infinite alternate;
     }
     @keyframes auraPulsePurple {
       0%, 100% {
         box-shadow:
           0 28px 65px rgba(0, 0, 0, 0.92),
-          0 0 28px rgba(168, 85, 247, 0.48),
-          0 0 58px rgba(236, 72, 153, 0.24),
-          inset 0 1px 0 rgba(255, 255, 255, 0.18);
+          0 0 32px rgba(168, 85, 247, 0.52),
+          0 0 64px rgba(236, 72, 153, 0.28),
+          inset 0 1px 0 rgba(255, 255, 255, 0.2);
       }
       50% {
         box-shadow:
           0 28px 65px rgba(0, 0, 0, 0.92),
-          0 0 38px rgba(236, 72, 153, 0.62),
-          0 0 74px rgba(168, 85, 247, 0.36),
-          inset 0 1px 0 rgba(255, 255, 255, 0.22);
+          0 0 44px rgba(236, 72, 153, 0.7),
+          0 0 84px rgba(168, 85, 247, 0.42),
+          inset 0 1px 0 rgba(255, 255, 255, 0.28);
       }
     }
 
     /* Aura Sync: gold (rezervace / QR / KVM Originals / Mlynář) */
     #jarvin-window[data-aura="gold"] {
       --aura-border: rgba(212, 175, 55, 0.9);
-      --aura-glow: rgba(212, 175, 55, 0.46);
-      --aura-glow-soft: rgba(246, 226, 156, 0.22);
+      --aura-glow: rgba(212, 175, 55, 0.48);
+      --aura-glow-soft: rgba(246, 226, 156, 0.24);
       --aura-accent: var(--gold-light);
-      --aura-bar: linear-gradient(90deg, rgba(156, 124, 28, 0.9), rgba(246, 226, 156, 0.98), rgba(212, 175, 55, 0.92));
+      --aura-bar: linear-gradient(90deg, rgba(156, 124, 28, 0.92), rgba(246, 226, 156, 0.98), rgba(212, 175, 55, 0.94));
+    }
+    #jarvin-window[data-aura="gold"]::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cdefs%3E%3ClinearGradient id='gg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23f6e29c'/%3E%3Cstop offset='50%25' stop-color='%23d4af37'/%3E%3Cstop offset='100%25' stop-color='%23e879f9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M8 1.5 Q8 8 14.5 8 Q8 8 8 14.5 Q8 8 1.5 8 Q8 8 8 1.5 Z' fill='url(%23gg)'/%3E%3C/svg%3E");
+    }
+    #jarvin-window[data-aura="gold"]::after {
+      background:
+        radial-gradient(ellipse 65% 75% at 50% 70%, rgba(212, 175, 55, 0.42) 0%, rgba(246, 226, 156, 0.24) 45%, rgba(168, 85, 247, 0.14) 72%, transparent 100%);
     }
 
     .vision-header {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 15px 18px;
-      background: rgba(255, 255, 255, 0.025);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      position: relative; z-index: 1;
+      margin-bottom: 14px; padding-bottom: 11px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .vision-header::after {
       content: "";
@@ -1893,123 +1938,96 @@
       bottom: -1px;
       height: 1.5px;
       background: var(--aura-bar);
-      box-shadow: 0 0 12px var(--aura-glow);
+      box-shadow: 0 0 14px var(--aura-glow);
       transition: background 0.45s ease, box-shadow 0.45s ease;
-    }
-    .vision-title-wrap {
-      display: flex; align-items: center; gap: 11px;
-    }
-    .vision-avatar {
-      width: 36px; height: 36px; border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--aura-border);
-      color: var(--aura-accent);
-      box-shadow: 0 0 16px var(--aura-glow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      transition: border-color 0.45s ease, color 0.45s ease, box-shadow 0.45s ease;
     }
     .vision-header h3 {
-      color: #fff; font-size: 0.98rem; font-weight: 800;
-      line-height: 1.2; letter-spacing: 0.2px;
+      background: linear-gradient(90deg, #93c5fd, #e879f9, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 1.06rem; font-weight: 800;
+      display: flex; align-items: center; gap: 8px;
+      filter: drop-shadow(0 0 8px rgba(232, 121, 249, 0.35));
     }
-    .vision-status {
-      display: flex; align-items: center; gap: 6px;
-      font-size: 0.7rem; font-weight: 600;
-      color: var(--aura-accent);
-      transition: color 0.45s ease;
-      margin-top: 2px;
+    #jarvin-window[data-aura="gold"] .vision-header h3 {
+      background: linear-gradient(90deg, #f6e29c, #d4af37, #fef3c7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.35));
     }
-    .vision-status-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--aura-accent);
-      box-shadow: 0 0 8px var(--aura-accent);
-      transition: background 0.45s ease, box-shadow 0.45s ease;
+    .vision-header h3 .sf-icon {
+      stroke: var(--aura-accent);
+      filter: drop-shadow(0 0 6px var(--aura-glow));
     }
     .vision-close {
-      width: 30px; height: 30px; border-radius: 50%;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #a1a1aa; font-size: 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      width: 28px; height: 28px;
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer; line-height: 1;
-      transition: all 0.25s var(--spring-ease);
+      color: #cbd5e1; font-size: 1.15rem; cursor: pointer; line-height: 1;
+      transition: all 0.25s ease;
     }
     .vision-close:hover {
-      background: var(--gold); color: var(--bg-void);
-      border-color: var(--gold); transform: rotate(90deg);
+      background: rgba(232, 121, 249, 0.22);
+      border-color: rgba(232, 121, 249, 0.55);
+      color: #fff;
     }
 
-    #chat-log {
-      position: relative; z-index: 1;
-      height: 265px; overflow-y: auto;
-      padding: 16px 16px 12px;
-      display: flex; flex-direction: column; gap: 11px;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
-    }
+    #chat-log { height: 230px; overflow-y: auto; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; padding-right: 4px; }
     #chat-log::-webkit-scrollbar { width: 4px; }
-    #chat-log::-webkit-scrollbar-track { background: transparent; }
-    #chat-log::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 999px; }
+    #chat-log::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #e879f9, #6366f1); border-radius: 10px; }
 
-    .bubble {
-      padding: 11px 14px; border-radius: 18px;
-      font-size: 0.86rem; max-width: 86%; line-height: 1.5;
-      animation: bubbleIn 0.28s var(--spring-ease);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-    }
-    @keyframes bubbleIn {
-      from { opacity: 0; transform: translateY(8px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    .bubble { padding: 10px 14px; border-radius: 16px; font-size: 0.88rem; max-width: 86%; line-height: 1.48; }
     .user {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: var(--bg-void); align-self: flex-end; font-weight: 600;
-      border-bottom-right-radius: 5px;
-      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      background: linear-gradient(135deg, #c084fc, #7e22ce);
+      color: #fff; align-self: flex-end; font-weight: 600;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 6px 18px rgba(168, 85, 247, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.32);
     }
     .jarvin {
-      background: rgba(255, 255, 255, 0.065);
-      color: #f4f4f6; align-self: flex-start;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-left: 2px solid var(--aura-accent);
-      border-bottom-left-radius: 5px;
-      backdrop-filter: blur(10px);
-      transition: border-left-color 0.45s ease;
+      background: rgba(22, 18, 34, 0.72);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      color: #f8fafc; align-self: flex-start;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
-    .chat-input-row {
-      display: flex; align-items: center; gap: 8px;
-      position: relative; z-index: 1;
-      padding: 12px 14px 14px;
-      background: rgba(5, 6, 10, 0.55);
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-    }
+    .chat-input-row { display: flex; gap: 8px; }
     .chat-input-row input {
-      width: 100%; margin-bottom: 0; padding: 11px 16px; border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 14px var(--aura-glow-soft);
-      background: rgba(255, 255, 255, 0.045); color: #fff; font-family: var(--font-sans);
+      width: 100%; margin-bottom: 0; padding: 12px 15px; border-radius: 16px;
+      border: 1px solid rgba(232, 121, 249, 0.35);
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      background: rgba(15, 13, 24, 0.78);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      color: #fff; font-family: var(--font-sans);
       font-size: 16px; -webkit-appearance: none; transition: all 0.35s ease;
     }
-    .chat-input-row input::placeholder { color: var(--text-muted); font-size: 0.88rem; }
+    .chat-input-row input::placeholder { color: rgba(226, 232, 240, 0.6); }
     .chat-input-row input:focus {
       outline: none; border-color: var(--aura-border);
-      box-shadow: 0 0 0 3px var(--aura-glow-soft), 0 0 18px var(--aura-glow);
-      background: rgba(8, 9, 14, 0.92);
+      box-shadow: 0 0 0 3px var(--aura-glow-soft), 0 0 26px var(--aura-glow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      background: rgba(18, 14, 28, 0.88);
     }
     .chat-input-row button {
-      width: 44px; height: 44px; min-height: 44px; padding: 0; flex-shrink: 0;
-      border-radius: 50%; margin-top: 0;
-      border: none; background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: var(--bg-void); display: inline-flex; align-items: center; justify-content: center;
+      width: 46px; min-height: 46px; padding: 0; flex-shrink: 0; border-radius: 16px; margin-top: 0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(135deg, #6366f1, #c026d3, #ec4899);
+      color: #fff; display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; transition: all 0.3s var(--spring-ease);
-      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      box-shadow: 0 6px 20px rgba(192, 38, 211, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    #jarvin-window[data-aura="gold"] .chat-input-row button {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--bg-void);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.6);
     }
     .chat-input-row button:hover {
-      transform: translateY(-1px) scale(1.05);
-      box-shadow: 0 10px 24px rgba(212, 175, 55, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transform: translateY(-1px) scale(1.04);
+      box-shadow: 0 10px 26px rgba(236, 72, 153, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.6);
     }
-    .chat-input-row button:active { transform: scale(0.94); }
+    .chat-input-row button:active { transform: scale(0.95); }
 
     /* FOOTER */
     footer {
@@ -2740,26 +2758,18 @@
 
   <div id="jarvin-window" data-aura="blue">
     <div class="vision-header">
-      <div class="vision-title-wrap">
-        <div class="vision-avatar">
-          <svg class="sf-icon" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
-        </div>
-        <div>
-          <h3>Vision AI</h3>
-          <div class="vision-status">
-            <span class="vision-status-dot"></span>
-            <span>Online • Asistent kina</span>
-          </div>
-        </div>
-      </div>
-      <button class="vision-close" onclick="toggleJarvin()" aria-label="Zavřít">&times;</button>
+      <h3>
+        <svg class="sf-icon" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+        Vision AI
+      </h3>
+      <button class="vision-close" onclick="toggleJarvin()">&times;</button>
     </div>
     
     <div id="chat-log">
       <div class="bubble jarvin">Dobrý den! Jak vám mohu pomoci s programem 2027 nebo rezervací?</div>
     </div>
     <div class="chat-input-row">
-      <input type="text" id="user-input" placeholder="Zeptejte se na cokoli..." onkeydown="if(event.key==='Enter') jarvinReply()">
+      <input type="text" id="user-input" placeholder="Zeptejte se..." onkeydown="if(event.key==='Enter') jarvinReply()">
       <button onclick="jarvinReply()" aria-label="Odeslat">
         <svg class="sf-icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
       </button>
