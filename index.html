@@ -2959,6 +2959,13 @@
       reservationSubmitting = true;
       syncName(form);
 
+      // Uložíme údaje pro děkovací stránku
+      const eventVal = form.querySelector('#map-event-input')?.value || '';
+      const seatVal = form.querySelector('#map-seat-input')?.value || '';
+      localStorage.setItem('kinoAction', 'reservation');
+      localStorage.setItem('kinoMovie', eventVal);
+      localStorage.setItem('kinoSeat', seatVal);
+
       const btn = form.querySelector('button[type="submit"]');
       if (btn) {
         btn.innerText = "Odesílám rezervaci...";
@@ -2978,6 +2985,11 @@
       if (kinoidSubmitting) return false;
       kinoidSubmitting = true;
       syncName(form);
+
+      // Uložíme údaj, že šlo o registraci KinoID
+      localStorage.setItem('kinoAction', 'kinoid');
+      localStorage.removeItem('kinoMovie');
+      localStorage.removeItem('kinoSeat');
 
       const btn = form.querySelector('button[type="submit"]');
       if (btn) {
