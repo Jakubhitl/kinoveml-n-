@@ -1823,7 +1823,7 @@
     #jarvin-window.active { display: block; animation: slideUp 0.38s var(--spring-ease); }
     @keyframes slideUp { from { opacity: 0; transform: translateY(20px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-    /* Hvězdičková halftone aura uvnitř okna (Gemini styl) */
+    /* Hvězdičková halftone aura uvnitř okna (Gemini styl + prolínání barev) */
     #jarvin-window::before {
       content: "";
       position: absolute;
@@ -1836,11 +1836,11 @@
       -webkit-mask-image: radial-gradient(ellipse 84% 58% at 50% 88%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.65) 38%, rgba(0, 0, 0, 0.16) 72%, transparent 96%);
       mask-image: radial-gradient(ellipse 84% 58% at 50% 88%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.65) 38%, rgba(0, 0, 0, 0.16) 72%, transparent 96%);
       opacity: 0.72;
-      animation: geminiStarBreath 5.5s ease-in-out infinite alternate;
+      animation: geminiStarBreath 5.5s ease-in-out infinite alternate, geminiColorShift 9s ease-in-out infinite alternate;
       z-index: 0;
     }
 
-    /* Jemná barevná záře přímo u dna okna (pod vstupním polem) */
+    /* Jemná barevná záře přímo u dna okna (s prolínáním do modré/tyrkysové) */
     #jarvin-window::after {
       content: "";
       position: absolute;
@@ -1850,16 +1850,38 @@
       height: 110px;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 65% 75% at 50% 70%, rgba(236, 72, 153, 0.42) 0%, rgba(168, 85, 247, 0.34) 45%, rgba(59, 130, 246, 0.18) 72%, transparent 100%);
+        radial-gradient(ellipse 65% 75% at 50% 70%, rgba(236, 72, 153, 0.44) 0%, rgba(168, 85, 247, 0.36) 45%, rgba(59, 130, 246, 0.22) 72%, transparent 100%);
       filter: blur(22px);
       opacity: 0.85;
+      animation: geminiGlowBlend 8s ease-in-out infinite alternate;
       transition: background 0.45s ease, opacity 0.45s ease;
       z-index: 0;
     }
 
     @keyframes geminiStarBreath {
       0% { opacity: 0.58; transform: scale(0.98) translateY(3px); }
-      100% { opacity: 0.88; transform: scale(1.03) translateY(-2px); }
+      100% { opacity: 0.9; transform: scale(1.03) translateY(-2px); }
+    }
+
+    @keyframes geminiColorShift {
+      0% { filter: hue-rotate(-18deg) saturate(1.1); }
+      50% { filter: hue-rotate(24deg) saturate(1.25); }
+      100% { filter: hue-rotate(-48deg) saturate(1.2); }
+    }
+
+    @keyframes geminiGlowBlend {
+      0% {
+        filter: blur(22px) hue-rotate(-15deg);
+        transform: translateX(-4%) scaleX(1.0);
+      }
+      50% {
+        filter: blur(24px) hue-rotate(28deg);
+        transform: translateX(4%) scaleX(1.08);
+      }
+      100% {
+        filter: blur(22px) hue-rotate(-45deg);
+        transform: translateX(0%) scaleX(1.02);
+      }
     }
 
     /* Obsah okna vždy nad aurou */
@@ -1890,7 +1912,7 @@
     }
     #jarvin-window[data-aura="purple"]::before {
       opacity: 0.96;
-      animation: geminiStarBreath 1.8s ease-in-out infinite alternate;
+      animation: geminiStarBreath 1.8s ease-in-out infinite alternate, geminiColorShift 4s ease-in-out infinite alternate;
     }
     @keyframes auraPulsePurple {
       0%, 100% {
