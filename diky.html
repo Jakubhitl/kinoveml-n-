@@ -2,767 +2,417 @@
 <html lang="cs">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#020204" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#050507">
+  <meta name="color-scheme" content="dark">
+  <meta name="supported-color-schemes" content="dark">
   <title>Děkujeme | Kino ve mlýně</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-void: #020204;
-      --gold-pure: #fff6dc;
-      --gold-light: #f3dc98;
-      --gold: #c9a441;
-      --gold-deep: #6b5216;
-      --glass-surface: rgba(14, 14, 20, 0.42);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --text-main: #f5f5f7;
-      --text-muted: rgba(245, 245, 247, 0.66);
-      --text-dim: rgba(245, 245, 247, 0.34);
+      color-scheme: dark;
+      --bg-void: #050507;
+      --gold-light: #f6e29c;
+      --gold: #d4af37;
+      --gold-dark: #9c7c1c;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(212, 175, 55, 0.36);
+      --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      --spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --text-main: #f4f4f6;
+      --text-muted: #9ca3af;
       --font-display: 'Cinzel', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; overflow-x: hidden; color-scheme: dark; }
 
     body {
+      font-family: var(--font-sans);
       background: var(--bg-void);
       color: var(--text-main);
-      font-family: var(--font-sans);
       display: flex;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       min-height: 100svh;
-      padding: 28px 18px;
+      padding: 24px 16px;
       position: relative;
-      overflow-x: hidden;
-      perspective: 1400px;
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* FILMOVÝ ŠUM 35mm */
+    /* Jemná filmová textura */
     body::after {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 9990;
-      opacity: 0.03;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 10;
+      opacity: 0.022;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* AMBIENTNÍ SCÉNA: KUŽEL PROMÍTAČKY + PLOVOUCÍ SVĚTLO + PRACH */
-    .ambient-stage {
+    /* Ambientní záře na pozadí */
+    body::before {
+      content: '';
       position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .projector-beam {
-      position: absolute;
-      top: -22%;
-      left: 50%;
-      width: 130vw;
-      height: 130vh;
-      transform: translateX(-50%);
-      background: conic-gradient(
-        from 164deg at 50% 0%,
-        transparent 0deg,
-        rgba(243, 220, 152, 0.04) 11deg,
-        rgba(255, 246, 220, 0.095) 18deg,
-        rgba(201, 164, 65, 0.035) 27deg,
-        transparent 39deg
-      );
-      filter: blur(26px);
-      animation: beamBreath 14s ease-in-out infinite alternate;
-    }
-
-    @keyframes beamBreath {
-      0% { opacity: 0.58; transform: translateX(-50%) scaleX(0.95); }
-      100% { opacity: 1; transform: translateX(-50%) scaleX(1.05); }
-    }
-
-    /* Jemný filmový prach vznášející se v paprsku */
-    .dust-layer {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(1.5px 1.5px at 22% 30%, rgba(255, 246, 220, 0.45), transparent),
-        radial-gradient(1px 1px at 46% 18%, rgba(243, 220, 152, 0.35), transparent),
-        radial-gradient(1.8px 1.8px at 68% 42%, rgba(255, 246, 220, 0.28), transparent),
-        radial-gradient(1px 1px at 34% 64%, rgba(243, 220, 152, 0.32), transparent),
-        radial-gradient(1.4px 1.4px at 78% 24%, rgba(255, 246, 220, 0.25), transparent),
-        radial-gradient(1px 1px at 56% 72%, rgba(243, 220, 152, 0.22), transparent);
-      opacity: 0.55;
-      animation: dustDrift 26s linear infinite alternate;
-    }
-
-    @keyframes dustDrift {
-      0% { transform: translateY(0) translateX(0); }
-      100% { transform: translateY(-28px) translateX(18px); }
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(95px);
-      will-change: transform;
-    }
-
-    .orb-1 {
-      width: 44vw;
-      height: 44vw;
-      max-width: 520px;
-      max-height: 520px;
-      background: radial-gradient(circle, rgba(201, 164, 65, 0.36), rgba(107, 82, 22, 0.04) 70%);
-      top: 2%;
-      left: 16%;
-      animation: floatOrb 22s ease-in-out infinite alternate;
-    }
-
-    .orb-2 {
-      width: 38vw;
-      height: 38vw;
-      max-width: 440px;
-      max-height: 440px;
-      background: radial-gradient(circle, rgba(160, 185, 230, 0.13), rgba(243, 220, 152, 0.07) 52%, transparent 74%);
-      bottom: 0%;
-      right: 14%;
-      animation: floatOrb 25s ease-in-out infinite alternate-reverse;
-    }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(32px, -26px) scale(1.07); }
-    }
-
-    /* VLASTNÍ KURZOR (pouze desktop) */
-    @media (pointer: fine) {
-      body, a, button, .check-orb { cursor: none; }
-      .cursor-dot, .cursor-outline {
-        position: fixed;
-        top: 0;
-        left: 0;
-        border-radius: 50%;
-        pointer-events: none;
-        transform: translate(-50%, -50%);
-        opacity: 0;
-        transition: opacity 0.3s ease;
-      }
-      .cursor-dot {
-        width: 5px;
-        height: 5px;
-        background: var(--gold-pure);
-        z-index: 9999;
-        box-shadow: 0 0 12px var(--gold-light);
-      }
-      .cursor-outline {
-        width: 36px;
-        height: 36px;
-        border: 1px solid rgba(243, 220, 152, 0.42);
-        z-index: 9998;
-        transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                    height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                    background 0.25s ease,
-                    border-color 0.25s ease,
-                    opacity 0.3s ease;
-      }
-      .cursor-visible .cursor-dot,
-      .cursor-visible .cursor-outline {
-        opacity: 1;
-      }
-      .cursor-hover .cursor-outline {
-        width: 56px;
-        height: 56px;
-        background: rgba(243, 220, 152, 0.08);
-        border-color: var(--gold-pure);
-      }
-    }
-
-    /* WRAPPER PRO 3D NÁKLON */
-    .card-stage {
-      width: 100%;
-      max-width: 496px;
-      transform-style: preserve-3d;
-      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    /* HLAVNÍ LIQUID GLASS KARTA (10/10 optická hloubka) */
-    .thank-card {
-      --mouse-x: 50%;
-      --mouse-y: 0%;
-      width: 100%;
+      inset: -40%;
+      width: 180%;
+      height: 180%;
       background:
-        linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.025) 36%, rgba(6, 6, 10, 0.56) 100%),
-        var(--glass-surface);
-      backdrop-filter: blur(36px) saturate(190%);
-      -webkit-backdrop-filter: blur(36px) saturate(190%);
-      transform: translateZ(0);
-      padding: 52px 32px 38px;
-      border-radius: 38px;
-      border: 1px solid var(--glass-border);
-      box-shadow:
-        0 45px 100px -18px rgba(0, 0, 0, 0.95),
-        0 0 0 1px rgba(201, 164, 65, 0.16),
-        inset 0 1px 1px rgba(255, 255, 255, 0.52),
-        inset 0 -1px 1px rgba(0, 0, 0, 0.6),
-        inset 0 0 56px rgba(255, 255, 255, 0.032);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      opacity: 0;
-      animation: cardEnter 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    /* Interaktivní odlesk sledující myš po skle */
-    .thank-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(
-        480px circle at var(--mouse-x) var(--mouse-y),
-        rgba(255, 246, 220, 0.13),
-        transparent 58%
-      );
+        radial-gradient(circle at 30% 25%, rgba(212, 175, 55, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 75% 75%, rgba(120, 85, 20, 0.07) 0%, transparent 50%);
+      animation: ambientPulse 18s infinite alternate ease-in-out;
       z-index: 0;
+      pointer-events: none;
     }
 
-    /* Horní diamantová světelná hrana */
-    .thank-card::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 8%;
-      right: 8%;
-      height: 1px;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.45),
-        var(--gold-pure),
-        rgba(255, 255, 255, 0.45),
-        transparent
-      );
-      opacity: 0.88;
+    @keyframes ambientPulse {
+      0% { transform: scale(1) rotate(0deg); }
+      100% { transform: scale(1.08) rotate(2deg); }
     }
 
-    .thank-card > * {
+    .thank-card {
       position: relative;
-      z-index: 1;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      background: linear-gradient(155deg, rgba(22, 22, 30, 0.88), rgba(10, 10, 14, 0.96));
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.88), 0 0 40px rgba(212, 175, 55, 0.08), var(--glass-specular);
+      border-radius: 28px;
+      padding: 42px 26px 36px;
+      text-align: center;
+      animation: cardIn 0.65s var(--spring-ease);
     }
 
-    @keyframes cardEnter {
-      from { opacity: 0; transform: translateY(30px) scale(0.955); }
+    @media (min-width: 600px) {
+      .thank-card { padding: 50px 44px 44px; }
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(22px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* APPLE-STYLE LIQUID CHECK ORB */
-    .check-orb {
-      width: 90px;
-      height: 90px;
-      margin: 0 auto 28px;
+    .brand-mark {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--gold-light);
+      opacity: 0.85;
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    .check-circle {
+      width: 74px;
+      height: 74px;
       border-radius: 50%;
-      background:
-        radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.32), rgba(201, 164, 65, 0.08) 56%, rgba(0, 0, 0, 0.22) 100%);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 246, 220, 0.52);
+      margin: 0 auto 22px;
+      background: linear-gradient(135deg, rgba(246, 226, 156, 0.18), rgba(212, 175, 55, 0.08));
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 32px rgba(212, 175, 55, 0.25), var(--glass-specular);
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
-      box-shadow:
-        0 20px 44px rgba(0, 0, 0, 0.55),
-        0 0 38px rgba(201, 164, 65, 0.24),
-        inset 0 1px 2px rgba(255, 255, 255, 0.72),
-        inset 0 -5px 12px rgba(0, 0, 0, 0.28);
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+      color: var(--gold-light);
+      animation: popIn 0.55s var(--spring-ease) 0.15s both;
     }
 
-    .check-orb:hover {
-      transform: scale(1.05);
-      box-shadow:
-        0 22px 48px rgba(0, 0, 0, 0.58),
-        0 0 50px rgba(243, 220, 152, 0.35),
-        inset 0 1px 2px rgba(255, 255, 255, 0.82);
+    @keyframes popIn {
+      from { transform: scale(0.6); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
     }
 
-    .check-orb:active {
-      transform: scale(0.94);
-    }
-
-    .check-orb::after {
-      content: "";
-      position: absolute;
-      inset: -12px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 246, 220, 0.52);
-      opacity: 0;
-      animation: singleRing 1.55s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .check-orb.replay::after {
-      animation: singleRing 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes singleRing {
-      0% { transform: scale(0.86); opacity: 0.92; }
-      100% { transform: scale(1.44); opacity: 0; }
-    }
-
-    .check-orb svg {
-      width: 39px;
-      height: 39px;
-      stroke: var(--gold-pure);
-      stroke-width: 2.5;
+    .check-circle svg {
+      width: 34px;
+      height: 34px;
+      stroke: currentColor;
       fill: none;
+      stroke-width: 2.4;
       stroke-linecap: round;
       stroke-linejoin: round;
-      stroke-dasharray: 48;
-      stroke-dashoffset: 48;
-      filter: drop-shadow(0 0 11px rgba(243, 220, 152, 0.7));
-      animation: drawCheck 0.68s 0.32s cubic-bezier(0.65, 0, 0.35, 1) forwards;
     }
 
-    @keyframes drawCheck {
-      to { stroke-dashoffset: 0; }
-    }
-
-    /* CHOREOGRAFIE VSTUPU */
-    .stagger {
-      opacity: 0;
-      transform: translateY(14px);
-      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    .d-1 { animation-delay: 0.24s; }
-    .d-2 { animation-delay: 0.36s; }
-    .d-3 { animation-delay: 0.48s; }
-    .d-4 { animation-delay: 0.60s; }
-
-    @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .brand-kicker {
+    .kicker {
       display: inline-block;
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 4.5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
-      color: var(--gold-light);
-      opacity: 0.9;
-      margin-bottom: 12px;
+      color: var(--gold);
+      margin-bottom: 8px;
     }
 
     h1 {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 5vw, 2.55rem);
-      font-weight: 600;
-      letter-spacing: 0.8px;
-      line-height: 1.16;
+      font-size: clamp(1.75rem, 5vw, 2.3rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
       margin-bottom: 14px;
-      background: linear-gradient(110deg, #ffffff 16%, var(--gold-pure) 48%, #d9b85b 62%, #ffffff 86%);
-      background-size: 240% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: singleShine 2.9s 0.38s ease-out 1 forwards;
     }
 
-    @keyframes singleShine {
-      from { background-position: 185% center; }
-      to { background-position: 0% center; }
-    }
-
-    .lead-text {
-      font-size: 0.94rem;
-      font-weight: 300;
-      line-height: 1.72;
+    .lead {
+      font-size: 0.96rem;
       color: var(--text-muted);
-      margin: 0 auto 28px;
-      max-width: 378px;
+      line-height: 1.7;
+      margin-bottom: 24px;
     }
 
-    .lead-text strong {
-      color: var(--gold-pure);
-      font-weight: 600;
-    }
+    .lead strong { color: #fff; }
 
-    /* PERFOROVANÁ PRÉMIOVÁ VSTUPENKA */
-    .ticket-box {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      border-radius: 22px;
-      padding: 20px 24px;
-      margin-bottom: 30px;
+    /* Box s detaily rezervace / registrace */
+    .summary-box {
+      background: rgba(5, 5, 8, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--glass-specular);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 26px;
       text-align: left;
-      position: relative;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.24),
-        0 14px 30px rgba(0, 0, 0, 0.3);
-      -webkit-mask-image:
-        radial-gradient(circle 9px at 0 50%, transparent 98%, #000 100%),
-        radial-gradient(circle 9px at 100% 50%, transparent 98%, #000 100%);
-      -webkit-mask-composite: destination-in;
-      mask-image:
-        radial-gradient(circle 9px at 0 50%, transparent 98%, #000 100%),
-        radial-gradient(circle 9px at 100% 50%, transparent 98%, #000 100%);
-      mask-composite: intersect;
+      display: none;
     }
 
-    .ticket-row {
+    .summary-box.visible { display: block; }
+
+    .summary-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.84rem;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.88rem;
     }
 
-    .ticket-row + .ticket-row {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed rgba(243, 220, 152, 0.24);
-    }
+    .summary-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .summary-row:first-child { padding-top: 0; }
 
-    .ticket-label {
+    .summary-label {
       color: var(--text-muted);
-      font-weight: 400;
-      letter-spacing: 0.2px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      flex-shrink: 0;
     }
 
-    .ticket-value {
-      color: var(--text-main);
+    .summary-value {
+      color: #fff;
       font-weight: 600;
       text-align: right;
+      word-break: break-word;
     }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(201, 164, 65, 0.14);
-      border: 1px solid rgba(255, 246, 220, 0.38);
-      color: var(--gold-pure);
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.35px;
+    .summary-value.gold { color: var(--gold-light); }
+
+    .info-note {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.84rem;
+      color: rgba(244, 244, 246, 0.88);
+      margin-bottom: 28px;
+      line-height: 1.55;
     }
 
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--gold-light);
-      box-shadow: 0 0 8px var(--gold-light);
-    }
-
-    /* TLAČÍTKA */
     .actions {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
-    .btn-home {
+    @media (min-width: 480px) {
+      .actions { flex-direction: row; justify-content: center; }
+    }
+
+    .btn-primary {
       display: inline-flex;
-      justify-content: center;
       align-items: center;
-      width: 100%;
-      padding: 15px 24px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 246, 220, 0.68);
-      background: linear-gradient(135deg, #fff1c6 0%, #dfc065 55%, #b8912d 100%);
-      color: #090807;
-      font-weight: 700;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      min-height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--bg-void);
+      font-weight: 800;
+      font-size: 0.85rem;
       text-transform: uppercase;
-      letter-spacing: 1.65px;
-      font-size: 0.78rem;
+      letter-spacing: 0.8px;
       text-decoration: none;
-      transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow:
-        0 12px 32px rgba(201, 164, 65, 0.26),
-        inset 0 1px 1px rgba(255, 255, 255, 0.88);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transition: transform 0.3s var(--spring-ease), box-shadow 0.3s var(--spring-ease);
     }
 
-    .btn-home:hover {
+    .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow:
-        0 18px 42px rgba(201, 164, 65, 0.42),
-        inset 0 1px 1px rgba(255, 255, 255, 0.96);
+      box-shadow: 0 16px 34px rgba(212, 175, 55, 0.48);
     }
+
+    .btn-primary:active { transform: scale(0.97); }
 
     .btn-secondary {
       display: inline-flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      width: 100%;
-      padding: 13px 20px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      color: var(--text-muted);
-      font-weight: 500;
-      font-size: 0.82rem;
+      padding: 14px 22px;
+      min-height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--glass-specular);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
       text-decoration: none;
-      transition: all 0.28s ease;
+      transition: all 0.3s var(--spring-ease);
     }
 
     .btn-secondary:hover {
-      border-color: rgba(243, 220, 152, 0.44);
-      color: #fff;
-      background: rgba(255, 255, 255, 0.09);
-    }
-
-    .footer-divider {
-      height: 1px;
-      width: 44px;
-      margin: 26px auto 14px;
-      background: linear-gradient(90deg, transparent, rgba(243, 220, 152, 0.35), transparent);
+      background: rgba(212, 175, 55, 0.14);
+      border-color: var(--gold-light);
+      color: var(--gold-light);
     }
 
     .footer-note {
-      font-size: 0.63rem;
-      letter-spacing: 3.6px;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      font-weight: 600;
+      margin-top: 26px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      opacity: 0.75;
     }
 
-    @media (min-width: 540px) {
-      .thank-card {
-        padding: 58px 46px 40px;
-      }
+    .footer-note a {
+      color: var(--gold-light);
+      text-decoration: none;
     }
+    .footer-note a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
 
-  <div class="ambient-stage" aria-hidden="true">
-    <div class="projector-beam"></div>
-    <div class="dust-layer"></div>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-  </div>
+  <main class="thank-card">
+    <span class="brand-mark">KINO VE MLÝNĚ</span>
 
-  <div class="cursor-dot"></div>
-  <div class="cursor-outline"></div>
+    <div class="check-circle" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
 
-  <div class="card-stage" id="card-stage">
-    <main class="thank-card" id="glass-card">
-      <div class="check-orb" id="check-orb" title="Přehrát potvrzení" aria-label="Přehrát animaci a zvuk potvrzení">
-        <svg viewBox="0 0 24 24">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-      </div>
+    <span class="kicker" id="thank-kicker">Potvrzení odeslání</span>
+    <h1 id="thank-title">Děkujeme!</h1>
+    <p class="lead" id="thank-lead">
+      Vaše žádost byla úspěšně odeslána. Brzy se vám ozveme na zadaný e-mail.
+    </p>
 
-      <div class="stagger d-1">
-        <span class="brand-kicker">Kino ve mlýně • Potvrzení</span>
-        <h1 id="thank-heading">Děkujeme!</h1>
-      </div>
+    <div class="summary-box" id="summary-box"></div>
 
-      <p class="lead-text stagger d-2">
-        Vaše rezervace byla přijata. <strong>Do hodiny vám přijde potvrzovací e-mail</strong> se všemi důležitými podrobnostmi.
-      </p>
+    <div class="info-note" id="thank-note" style="display: none;"></div>
 
-      <div class="ticket-box stagger d-3">
-        <div class="ticket-row">
-          <span class="ticket-label">Stav požadavku</span>
-          <span class="status-pill"><span class="status-dot"></span> Přijato</span>
-        </div>
-        <div class="ticket-row" id="user-row" style="display: none;">
-          <span class="ticket-label">Jméno diváka</span>
-          <span class="ticket-value" id="ticket-user-name"></span>
-        </div>
-        <div class="ticket-row">
-          <span class="ticket-label">Potvrzení e-mailem</span>
-          <span class="ticket-value">Do 60 minut</span>
-        </div>
-        <div class="ticket-row">
-          <span class="ticket-label">Místo konání</span>
-          <span class="ticket-value">Steinmetzův mlýn, Vémyslice</span>
-        </div>
-      </div>
+    <div class="actions">
+      <a href="index.html" class="btn-primary">Zpět na hlavní stránku</a>
+      <a href="index.html#program" class="btn-secondary">Program 2027</a>
+    </div>
 
-      <div class="actions stagger d-4">
-        <a href="index.html" class="btn-home">Zpět na hlavní stranu</a>
-        <a href="index.html#virtualni-kino" class="btn-secondary">🎥 Prohlédnout sál ve 3D</a>
-      </div>
-
-      <div class="stagger d-4">
-        <div class="footer-divider"></div>
-        <div class="footer-note">Kino OS 27</div>
-      </div>
-    </main>
-  </div>
+    <p class="footer-note">
+      Dotazy směřujte na <a href="mailto:kinovemlyne@seznam.cz">kinovemlyne@seznam.cz</a>
+    </p>
+  </main>
 
   <script>
-    // Personalizace jménem uloženým při odeslání
     (function () {
-      const savedUser = localStorage.getItem('kinoUser');
-      if (savedUser && savedUser.trim()) {
-        const cleanName = savedUser.trim();
-        document.getElementById('ticket-user-name').textContent = cleanName;
-        document.getElementById('user-row').style.display = 'flex';
+      const action = localStorage.getItem('kinoAction');
+      const user   = localStorage.getItem('kinoUser') || '';
+      const email  = localStorage.getItem('kinoEmail') || '';
+      const movie  = localStorage.getItem('kinoMovie') || '';
+      const seat   = localStorage.getItem('kinoSeat') || '';
+
+      const kickerEl = document.getElementById('thank-kicker');
+      const titleEl  = document.getElementById('thank-title');
+      const leadEl   = document.getElementById('thank-lead');
+      const boxEl    = document.getElementById('summary-box');
+      const noteEl   = document.getElementById('thank-note');
+
+      function addRow(label, value, isGold) {
+        if (!value) return;
+        const row = document.createElement('div');
+        row.className = 'summary-row';
+
+        const l = document.createElement('span');
+        l.className = 'summary-label';
+        l.textContent = label;
+
+        const v = document.createElement('span');
+        v.className = 'summary-value' + (isGold ? ' gold' : '');
+        v.textContent = value;
+
+        row.appendChild(l);
+        row.appendChild(v);
+        boxEl.appendChild(row);
       }
+
+      if (action === 'reservation') {
+        kickerEl.textContent = 'Rezervace přijata';
+        titleEl.textContent  = 'Místo je zarezervováno!';
+        leadEl.innerHTML     = user
+          ? `Děkujeme, <strong>${escapeHtml(user)}</strong>. Vaši rezervaci jsme úspěšně přijali a těšíme se na vás v Kině ve mlýně.`
+          : 'Děkujeme. Vaši rezervaci jsme úspěšně přijali a těšíme se na vás v Kině ve mlýně.';
+
+        addRow('Film', movie, true);
+        addRow('Sedadlo', seat, true);
+        addRow('Jméno', user, false);
+        addRow('E-mail', email, false);
+
+        if (boxEl.children.length > 0) boxEl.classList.add('visible');
+
+        noteEl.textContent = 'Potvrzení a další organizační informace vám pošleme na uvedený e-mail. Kdybyste potřebovali rezervaci upravit nebo zrušit, napište nám prosím co nejdříve.';
+        noteEl.style.display = 'block';
+
+      } else if (action === 'kinoid') {
+        kickerEl.textContent = 'KinoID Registrace';
+        titleEl.textContent  = 'Vítejte v komunitě!';
+        leadEl.innerHTML     = user
+          ? `Děkujeme za registraci, <strong>${escapeHtml(user)}</strong>. Vaši žádost o členství v KinoID jsme právě přijali.`
+          : 'Děkujeme za registraci. Vaši žádost o členství v KinoID jsme právě přijali.';
+
+        addRow('Člen', user, true);
+        addRow('E-mail', email, false);
+        addRow('Členství', 'KinoID • Zdarma', true);
+
+        if (boxEl.children.length > 0) boxEl.classList.add('visible');
+
+        noteEl.textContent = 'Jakmile vaši registraci zpracujeme, pošleme vám na e-mail vaše KinoID a všechny informace k exkluzivní premiéře filmu Mlynář.';
+        noteEl.style.display = 'block';
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      // Vyčistíme akci, aby se po refreshi nebo dalším návratu nemíchala se starou
+      localStorage.removeItem('kinoAction');
+      localStorage.removeItem('kinoMovie');
+      localStorage.removeItem('kinoSeat');
     })();
-
-    // APPLE PAY-STYLE ZVUKOVÉ POTVRZENÍ (Web Audio API)
-    let audioCtx = null;
-    let soundActuallyPlayed = false;
-
-    function getAudioContext() {
-      if (!audioCtx) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return null;
-        audioCtx = new AudioCtx();
-      }
-      return audioCtx;
-    }
-
-    async function playAppleSuccessChime(isUserGesture = false) {
-      const ctx = getAudioContext();
-      if (!ctx) return false;
-
-      if (ctx.state === 'suspended') {
-        try {
-          await ctx.resume();
-        } catch (e) {
-          return false;
-        }
-      }
-
-      if (ctx.state !== 'running' && !isUserGesture) return false;
-
-      const now = ctx.currentTime;
-      const notes = [
-        { freq: 880, start: 0, dur: 0.44, vol: 0.16 },       // A5
-        { freq: 1318.51, start: 0.11, dur: 0.78, vol: 0.18 }  // E6
-      ];
-
-      notes.forEach(n => {
-        const osc = ctx.createOscillator();
-        const overtone = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const overtoneGain = ctx.createGain();
-
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(n.freq, now + n.start);
-
-        overtone.type = 'sine';
-        overtone.frequency.setValueAtTime(n.freq * 2, now + n.start);
-        overtoneGain.gain.setValueAtTime(0.04, now + n.start);
-
-        gain.gain.setValueAtTime(0.0001, now + n.start);
-        gain.gain.exponentialRampToValueAtTime(n.vol, now + n.start + 0.014);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
-
-        osc.connect(gain);
-        overtone.connect(overtoneGain);
-        overtoneGain.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(now + n.start);
-        overtone.start(now + n.start);
-        osc.stop(now + n.start + n.dur + 0.06);
-        overtone.stop(now + n.start + n.dur + 0.06);
-      });
-
-      if (navigator.vibrate) {
-        navigator.vibrate([14, 42, 24]);
-      }
-
-      soundActuallyPlayed = true;
-      return true;
-    }
-
-    // Pokus po načtení
-    window.addEventListener('DOMContentLoaded', () => {
-      setTimeout(() => playAppleSuccessChime(false), 320);
-    });
-
-    // Spolehlivé přehrání na první kliknutí / dotyk kdekoli
-    document.addEventListener('pointerdown', (e) => {
-      if (!soundActuallyPlayed && !e.target.closest('#check-orb')) {
-        playAppleSuccessChime(true);
-      }
-    });
-
-    // Kliknutí na fajfku přehraje zvuk i animaci znovu
-    const orb = document.getElementById('check-orb');
-    const svgPath = orb.querySelector('polyline');
-    orb.addEventListener('click', () => {
-      orb.classList.remove('replay');
-      svgPath.style.animation = 'none';
-      svgPath.style.strokeDashoffset = '48';
-      void orb.offsetWidth;
-      orb.classList.add('replay');
-      svgPath.style.animation = 'drawCheck 0.62s cubic-bezier(0.65, 0, 0.35, 1) forwards';
-      playAppleSuccessChime(true);
-    });
-
-    // KURZOR + ODLESK NA SKLE + JEMNÝ 3D NÁKLON KARTY
-    const cursorDot = document.querySelector('.cursor-dot');
-    const cursorOutline = document.querySelector('.cursor-outline');
-    const glassCard = document.getElementById('glass-card');
-    const cardStage = document.getElementById('card-stage');
-    let mouseX = 0, mouseY = 0, outlineX = 0, outlineY = 0, cursorActive = false;
-
-    if (window.matchMedia("(pointer: fine)").matches && cursorDot && cursorOutline) {
-      window.addEventListener('mousemove', e => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        cursorDot.style.left = mouseX + 'px';
-        cursorDot.style.top = mouseY + 'px';
-
-        const rect = glassCard.getBoundingClientRect();
-        glassCard.style.setProperty('--mouse-x', (mouseX - rect.left) + 'px');
-        glassCard.style.setProperty('--mouse-y', (mouseY - rect.top) + 'px');
-
-        const normX = (e.clientX / window.innerWidth) - 0.5;
-        const normY = (e.clientY / window.innerHeight) - 0.5;
-        cardStage.style.transform = `rotateY(${normX * 7}deg) rotateX(${-normY * 7}deg)`;
-
-        if (!cursorActive) {
-          cursorActive = true;
-          outlineX = mouseX;
-          outlineY = mouseY;
-          document.body.classList.add('cursor-visible');
-          requestAnimationFrame(animateCursor);
-        }
-      });
-
-      document.addEventListener('mouseleave', () => {
-        cardStage.style.transform = 'rotateY(0deg) rotateX(0deg)';
-      });
-
-      function animateCursor() {
-        outlineX += (mouseX - outlineX) * 0.16;
-        outlineY += (mouseY - outlineY) * 0.16;
-        cursorOutline.style.left = outlineX + 'px';
-        cursorOutline.style.top = outlineY + 'px';
-        requestAnimationFrame(animateCursor);
-      }
-
-      document.querySelectorAll('a, button, .check-orb').forEach(el => {
-        el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
-      });
-    }
   </script>
 </body>
 </html>
